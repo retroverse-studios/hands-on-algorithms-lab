@@ -124,6 +124,14 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - RESET gives five ready-made pictures in turn, so the moment is quick to reach: blank, a house, stripes across, the same as bars down, and noise. Stripes and bars show that the direction of reading matters.
 - The count starts again whenever the picture changes, and only a count that finished without a change is shown.
 
+## 22. One queue or many, as the ninth room
+
+**Status:** Built 2026-11-30, under decision 19 (Michael: "build all five withough stopping"). How it plays is proposed, not yet seen by him; `docs/rooms/one-queue-or-many.md` has all of it.
+
+- The same shoppers come to both shops: the same minutes, the same time at a till. Shop B's shoppers join the shortest line, as people who can see the lines would; picking a line at random would make the one line look better still, and less fair.
+- A few shoppers have big trolleys (20 to 32 minutes among mostly 2 to 9), which is what makes a line at each till lose.
+- A day is 3,000 minutes, so a day ends with a verdict; over 200 days the one line won every one, at every level.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

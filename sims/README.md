@@ -12,4 +12,5 @@ The Python model of each room, in whole numbers the 6507 can match: the answer k
 | `st_model.py` | When to stop. The order of the flats, the rule, and 4,000 runs for every number of flats and every look. `tools/make_st.py` writes its text and tables into the ROM |
 | `pb_model.py` | Pack the bag. The order of best buys, greedy, every bag against a dynamic programme, how often greedy loses. `tools/make_pb.py` writes its text and tables into the ROM |
 | `sq_model.py` | Squeeze the picture. The five ready-made pictures, drawing, the run-length count and its percent, and noise over 200 pictures. `tools/make_sq.py` writes its text and tables into the ROM |
+| `qu_model.py` | One queue or many. Both shops minute by minute, 200 days at each level, and how long the lines get. `tools/make_qu.py` writes its text and tables into the ROM |
 | `set_model.py` | Settings. Lines or flicker, and the page with its mark |

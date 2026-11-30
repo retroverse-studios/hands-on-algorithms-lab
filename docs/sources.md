@@ -47,3 +47,4 @@ These are the "wait, what?" moments in `ideas.md`. They are standard results, wr
 |---|---|
 | The kit's contract, routines and timings | `kit/KIT.md`, kit f2d37a9 |
 | *Algorithms to Live By*, by Brian Christian and Tom Griffiths (2016), covers optimal stopping, sorting, caching, scheduling and more as everyday problems | Remembered. Named so that this cartridge does not copy its title. Not read for this project |
+| One shared line waits less than a line at each till, and waits grow steeply as a shop nears full use | The room's model, `sims/qu_model.py`, 200 days at each level. The general result is standard queueing theory (pooled servers; waiting time rising as 1 / (1 − utilisation)), remembered, not read for this project |

@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. In One queue or many, Space opens and pauses the shops, up and down choose how busy, and left and right how fast. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Eight are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Nine are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -202,13 +202,14 @@ footer p { max-width: 48rem; }
       <div class="where">Optimal stopping</div>
       <p><b>Flats come one at a time, and there is no going back.</b> Look at the first 37% and take none, then take the next one better than all of them. It gets the very best about 37% of the time, whether there are 12 flats or 48. Hold fire and watch the count settle there.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 5</span><span class="b-no">5</span>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 5</span><span class="b-no">5</span>
         <span class="b-title" style="font-size:8.8cqw">One Queue Or Many</span><span class="b-tag">One line or four</span><span class="b-rules"></span>
-        <span class="b-window">Not built yet</span></span>
-      <div class="no">05 &middot; Not built yet</div>
+        <img src="assets/queue-closed.png" alt="Two shops of four tills with their lines, and the line CLOSED. ONE LINE WINS"></span>
+      <div class="no">05 &middot; Playable</div>
       <h3>One queue or many</h3>
-      <p><b>Shoppers arrive at random at four tills.</b> One shared line beats a line each. And going from 80% busy to 95% busy makes the wait several times longer, not a little longer.</p>
+      <div class="where">Queueing</div>
+      <p><b>The same shoppers come to two shops of four tills:</b> one with a single line, one with a line at each till. The single line waits less, every day. And at 95% busy everyone waits about three times as long as at 80%: a little busier, a lot more waiting.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 6</span><span class="b-no">6</span>

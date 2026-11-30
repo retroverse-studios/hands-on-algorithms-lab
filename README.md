@@ -6,7 +6,7 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
 
-**Status, 2026-11-30:** a menu of ten rooms, eight built.
+**Status, 2026-11-30:** a menu of ten rooms, nine built.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
 
@@ -17,8 +17,9 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 - **When to stop**: optimal stopping. Flats come one at a time; look at the first 37% and take none, then take the next better than all of them. It gets the very best about 37% of the time, for 12, 24 or 48 flats. It passes its test, and has been seen in one emulator.
 - **Cloakroom**: hashing. Each coat's peg is worked out from its owner's name. With 365 pegs, two names want the same peg after about 24 coats on average, where most people guess far more. It passes its test, and has been seen in one emulator.
 - **Squeeze the picture**: run-length encoding, on the console's own picture. Draw with the cursor, or press RESET for a ready-made picture, and see the size of the picture kept as runs. The house squeezes to 22% of the raw 576 bytes; noise comes out at about 400%, bigger than the raw. It passes its test, and has been seen in one emulator.
+- **One queue or many**: queueing. The same shoppers come to two shops of four tills, one with a single line and one with a line at each till. The single line waits less every day; at 95% busy the waits are about three times those at 80%. It passes its test, and has been seen in one emulator.
 
-The other two open a page saying what the room will be. `docs/ideas.md` has the list.
+The other one opens a page saying what the room will be. `docs/ideas.md` has the list.
 
 **Settings**, last on the menu, chooses how the picture is drawn. Lines, at power on, draw every dot on every frame and look right on any screen. Flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor: on a 30 Hz monitor it shows only half the letters.
 
