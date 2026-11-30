@@ -72,6 +72,13 @@ Fair shuffle is the smallest, if a quick second room is wanted.
 
 The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 box, the real screens under it, the player, the rooms as boxes on a shelf. Michael: "Perhaps copy the ai-on-the-2600 Clasic over the top artworks etc."
 
+## 15. Higher or lower next, and how it is played
+
+**Status:** Higher or lower taken as the third room, 2026-11-30. Michael: "go", after being told it was next, and "Can we keep adding". How it plays is proposed, not yet seen by him; `docs/rooms/higher-or-lower.md` has all of it.
+
+- The console picks a page; the player guesses with a pointer on the pages still possible, sixteen slots, and fire. The pointer goes back to the middle after each guess, so fire alone is binary search, and a player who moves it can see what that costs.
+- Five books: 100, 1,000, a million, two million, four million pages. The knob line gives halving's most guesses for each: 7, 10, 20, 21, 22.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

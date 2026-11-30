@@ -9,15 +9,16 @@ Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 | Folder | What |
 |---|---|
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
-| `ai-on-the-2600` | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
+| `hands-on-ai-lab` (was `ai-on-the-2600`) | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
 | `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
-| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, two built: Sorting race and Fair shuffle |
+| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, three built: Sorting race, Higher or lower and Fair shuffle |
 
 In this folder:
 
-- `make` builds `build/hands-on-algorithms-lab.bin`, 128K, cartridge type 3E. `make test` passes in about 2 minutes 10 seconds, most of it the two rooms' tests.
+- `make` builds `build/hands-on-algorithms-lab.bin`, 128K, cartridge type 3E. `make test` passes in about 3 minutes, most of it the three rooms' tests.
 - `tools/rooms.py` is the list of rooms: the menu's names and each room's page. The Makefile writes `cart_menu.inc` and `help.inc` from it into `build/gen/`, and `tests/test_scaffold.py` reads it, so the words are in one place.
 - **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`, which also gives the menu its room number.
+- **Higher or lower** is built: `src/rooms/bs.inc`, `sims/bs_model.py`, `tests/test_bs.py`, `docs/rooms/higher-or-lower.md`.
 - **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
 - `src/rooms/soon.inc` is the room every other entry opens for now. It shows the page for the entry it came from. It finds out which by reading the first byte of the rooms' variables, which is where the menu keeps its choice (`msel`) and is not cleared between rooms. If that ever changes in the kit, every entry will show the first page, and the test will say so.
 - `kit/` is a copy of the lab kit, at kit f2d37a9. **Do not edit it here.**
@@ -29,7 +30,7 @@ In this folder:
 
 1. `kit/KIT.md`. All of it. It is the contract for a room, and its last section is a list of mistakes already made once.
 2. `docs/ideas.md`, then `docs/01-plan.md`.
-3. One finished room in the AI lab, with its model and test, to see the pattern whole. The Chaos game is the shortest: `../ai-on-the-2600/src/rooms/chaos.inc`, `sims/chaos_model.py`, `tests/test_chaos.py`, `docs/rooms/chaos-game.md`. For a room that animates a long piece of work cut into passes, the security lab's Crack Time: `../hands-on-security-lab/src/rooms/ct.inc`.
+3. One finished room in the AI lab, with its model and test, to see the pattern whole. The Chaos game is the shortest: `../hands-on-ai-lab/src/rooms/chaos.inc`, `sims/chaos_model.py`, `tests/test_chaos.py`, `docs/rooms/chaos-game.md`. For a room that animates a long piece of work cut into passes, the security lab's Crack Time: `../hands-on-security-lab/src/rooms/ct.inc`.
 4. The atari-2600 skill, if working as Claude: its checker runs ROMs without a window (`--cart 3E` for these), and its `gotchas.md` holds what was learned the hard way.
 
 ## How a room is made
@@ -56,6 +57,6 @@ Every room in the other two labs went through the same steps, and every bug foun
 
 ## Next tasks, suggested
 
-1. Michael plays Sorting race and Fair shuffle and says what to change (decisions 12 and 13 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
-2. The next room, smallest first: Higher or lower, then Tower of discs and Cloakroom.
+1. Michael plays the three rooms and says what to change (decisions 12, 13 and 15 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
+2. The next room, smallest first: Tower of discs, then Cloakroom.
 3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.

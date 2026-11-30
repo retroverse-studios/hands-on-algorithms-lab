@@ -1,6 +1,6 @@
 # Hands-on Algorithms Lab: the plan
 
-**Status, 2026-11-30:** the cartridge builds and its tests pass. A menu of ten rooms: Sorting race and Fair shuffle are built, and the other eight open a page saying what the room will be.
+**Status, 2026-11-30:** the cartridge builds and its tests pass. A menu of ten rooms: Sorting race, Higher or lower and Fair shuffle are built, and the other seven open a page saying what the room will be.
 
 ## What it is
 
@@ -27,7 +27,7 @@ From AI Toys and Security Toys, and held by every room in the other two labs:
 
 1. **The scaffold.** Done 2026-11-30: the menu, a page for each room, `tests/test_scaffold.py`.
 2. **Sorting race**, as the showcase. Done 2026-11-30: `rooms/sorting-race.md`.
-3. The rest, smallest first: Fair shuffle (done 2026-11-30: `rooms/fair-shuffle.md`), Higher or lower, Tower of discs, Cloakroom, then the others.
+3. The rest, smallest first: Fair shuffle (done 2026-11-30: `rooms/fair-shuffle.md`), Higher or lower (done 2026-11-30: `rooms/higher-or-lower.md`), Tower of discs, Cloakroom, then the others.
 4. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page waits for Michael's word, with the GitHub repository and the address.
 
 ## How a room is built

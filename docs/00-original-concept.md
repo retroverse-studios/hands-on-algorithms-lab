@@ -1,6 +1,6 @@
 # Original concept
 
-Michael Borck's words, unchanged, from the session that built Hands-on AI Lab (`../ai-on-the-2600`). Only the parts about this project are here.
+Michael Borck's words, unchanged, from the session that built Hands-on AI Lab (`../hands-on-ai-lab`, then `../ai-on-the-2600`). Only the parts about this project are here.
 
 ## First, 2026-11-29
 

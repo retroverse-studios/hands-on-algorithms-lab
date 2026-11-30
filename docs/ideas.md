@@ -1,6 +1,6 @@
 # Room ideas
 
-**Status, 2026-11-30:** ten rooms are on the menu. Sorting race and Fair shuffle are built (`rooms/sorting-race.md`, `rooms/fair-shuffle.md`); the other eight are not. Each menu entry opens a page saying what its room will be. Apart from those two, nothing below has been modelled yet: the numbers are what the models must confirm first.
+**Status, 2026-11-30:** ten rooms are on the menu. Sorting race, Higher or lower and Fair shuffle are built (`rooms/sorting-race.md`, `rooms/higher-or-lower.md`, `rooms/fair-shuffle.md`); the other seven are not. Each menu entry opens a page saying what its room will be. Apart from those three, nothing below has been modelled yet: the numbers are what the models must confirm first.
 
 Every room is an everyday problem and the algorithm that solves it. The house rules (`01-plan.md`) apply: one idea, playable in 90 seconds, a named "wait, what?" moment.
 
@@ -39,4 +39,4 @@ Not on the menu, kept for when a room is cut or the menu grows:
 
 ## Overlap with Hands-on AI Lab
 
-Hands-on AI Lab's plan (`../ai-on-the-2600/docs/03-lab-plan.md`, "Chance") has rooms that are as much about algorithms as about AI, and none of them is built yet: **Darts for pi** (Monte Carlo, the same as Throwing darts above), **Peg board** (Galton's board) and **Random walkers**. Which cartridge they go on is open (decision 10). Until it is settled, build none of them here without checking the AI lab's plan first.
+Hands-on AI Lab's plan (`../hands-on-ai-lab/docs/03-lab-plan.md`, "Chance") has rooms that are as much about algorithms as about AI, and none of them is built yet: **Darts for pi** (Monte Carlo, the same as Throwing darts above), **Peg board** (Galton's board) and **Random walkers**. Which cartridge they go on is open (decision 10). Until it is settled, build none of them here without checking the AI lab's plan first.

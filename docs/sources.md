@@ -16,6 +16,9 @@ Where each claim in this folder comes from, and how it was read.
 | Fair shuffle: the cartridge's twelve counts, state and chosen order are the model's after every frame (about 4,700), its dice the model's at the end of a run, and every dot of its picture the model's whenever drawn. A run of 10,000 takes 2,142 frames, 36 seconds; the riffle's sound registers are the model's every frame, sounding on 534 frames of a run; at its end the obvious way's bars were 14, 17, 18, 18, 14, 14 rows and Fisher-Yates's 15 to 16, against a fair line at 16 | `tests/test_fs.py` in the kit's 6507, 2026-11-30 |
 | Fair shuffle's units: a bar 18.2 ticks, a piece of text 30.2, a piece drawn once 25.4; a roll 62 cycles and a count 98 | `make run` over a whole run, 2026-11-30 |
 | Fair shuffle on screen: help page, ready, a run part way, a run done; and the riffle's register writes, 2 frames on in every 8 while shuffling | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
+| Higher or lower: the cartridge's book, pointer, count, range, page, pointer's page, log and dice are the model's on about 4,500 frames, and every dot of its picture the model's whenever drawn. Fire alone, on the cartridge: 100 pages 7 guesses at most, 1,000 10, a million 20, two million 21, four million 22, in 3 or 4 games each | `tests/test_bs.py` in the kit's 6507, 2026-11-30 |
+| Higher or lower's units: building half a line 40.5 ticks, a piece of the bar 16.7, the controls with a guess 16.0, a try at a page 3.2 | `make run`, a game of 21 guesses, 2026-11-30 |
+| Higher or lower on screen: help page, guessing with the pointer moved, found | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
 | The browser player in `play/` runs the ROM and shows the menu | `kit/tools/check_page.py` in headless Chrome, 2026-11-30 |
 
 ## 2. Remembered, to be checked by each room's model
@@ -24,7 +27,7 @@ These are the "wait, what?" moments in `ideas.md`. They are standard results, wr
 
 | Claim | What will check it |
 |---|---|
-| Binary search finds one of a million in at most 20 guesses (2^20 = 1,048,576) | Arithmetic; the room's model |
+| Binary search finds one of a million in at most 20 guesses (2^20 = 1,048,576) | **Confirmed** by `sims/bs_model.py`, 2026-11-30: halving's most is 7 for 100 pages, 10 for 1,000, 20 for a million, 21 for two million, 22 for four million; every page of the two small books played. Over 2,000 games of a million pages, halving averages 19.0, a slot picked at random each time 24.3 |
 | Optimal stopping: look at the first n/e (about 37%), then take the next better; it gets the very best about 37% of the time, near enough whatever n is | The room's model, by counting every order for small n and sampling for large |
 | With 365 pegs the chance of a shared peg passes a half at 23 coats (the birthday problem) | The room's model, exactly |
 | The Towers of Hanoi take 2^n − 1 moves: 1,048,575 for 20 discs, about 12 days at a move a second | Arithmetic |
