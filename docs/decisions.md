@@ -116,6 +116,14 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - The first things are chosen, by a search with the model, so that greedy loses at every bag and the best bag leaves out the best buy. Fire deals new things, and a tally keeps how often greedy lost.
 - Kilos and worth each get a line of numbers under the things: one line of "kilos/worth" ran together.
 
+## 21. Squeeze the picture, as the eighth room
+
+**Status:** Built 2026-11-30, under decision 19 (Michael: "build all five withough stopping"). How it plays is proposed, not yet seen by him; `docs/rooms/squeeze-the-picture.md` has all of it.
+
+- The canvas is the top 48 rows of the console's own picture, 576 bytes raw. The player draws with the kit's cursor; fire held draws, and started on a lit dot it rubs out.
+- RESET gives five ready-made pictures in turn, so the moment is quick to reach: blank, a house, stripes across, the same as bars down, and noise. Stripes and bars show that the direction of reading matters.
+- The count starts again whenever the picture changes, and only a count that finished without a change is shown.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

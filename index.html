@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Seven are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Eight are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -228,12 +228,13 @@ footer p { max-width: 48rem; }
       <p><b>The quickest way across town, by Dijkstra's algorithm.</b> A frontier spreads out from home, nearest first, and the first time it reaches a place, that route is the shortest.</p>
     </li>
     <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 8</span><span class="b-no">8</span>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 8</span><span class="b-no">8</span>
         <span class="b-title" style="font-size:7.9cqw">Squeeze The Picture</span><span class="b-tag">Noise gets bigger</span><span class="b-rules"></span>
-        <span class="b-window">Not built yet</span></span>
-      <div class="no">08 &middot; Not built yet</div>
+        <img src="assets/squeeze-noise.png" alt="A canvas of noise, squeezed to 2,356 bytes: 409%, bigger than raw"></span>
+      <div class="no">08 &middot; Playable</div>
       <h3>Squeeze the picture</h3>
-      <p><b>Making a file smaller, on the console's own picture.</b> Draw, and watch the size: a plain picture shrinks to a fraction, and noise comes out bigger than the picture it encodes.</p>
+      <div class="where">Run-length encoding</div>
+      <p><b>Making a file smaller, on the console's own picture:</b> keep it as runs of dark and light instead of dot by dot. Draw, and watch the size. The house squeezes to 22% of the raw 576 bytes. Noise comes out at 400%, four times bigger than the picture it squeezes.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 9</span><span class="b-no">9</span>

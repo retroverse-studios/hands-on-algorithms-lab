@@ -17,6 +17,7 @@ SL_TW           = 7             ; Tower of discs
 SL_CR           = 8             ; Cloakroom
 SL_ST           = 9             ; When to stop
 SL_PB           = 10            ; Pack the bag
+SL_SQ           = 11            ; Squeeze the picture
 KIT_DISPLAY_SWITCH = 1          ; lines or flicker, the player chooses in Settings (kit/KIT.md)
 KIT_NO_MULTIPLY = 1             ; no room multiplies: no tables, and slice 1 is free
 KIT_NO_CELLS    = 1             ; no room shades squares
@@ -34,6 +35,7 @@ ROOM_SET        = 6
 ROOM_CR         = 7
 ROOM_ST         = 8
 ROOM_PB         = 9
+ROOM_SQ         = 10
 HELP_SR         = 0             ; help page numbers: a room's place on the menu, from 0
 HELP_FS         = 9
 HELP_BS         = 1
@@ -42,6 +44,7 @@ HELP_SET        = 10
 HELP_CR         = 5
 HELP_ST         = 3
 HELP_PB         = 2
+HELP_SQ         = 7
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
 ; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
@@ -75,8 +78,11 @@ STZP_END
         org ROOMZP
         include "rooms/pb_zp.inc"
 PBZP_END
-        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1, "- Settings to", SETZP_END-1, "- Cloakroom to", CRZP_END-1, "- When to stop to", STZP_END-1, "- Pack the bag to", PBZP_END-1
-        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4 || SETZP_END > $F4 || CRZP_END > $F4 || STZP_END > $F4 || PBZP_END > $F4
+        org ROOMZP
+        include "rooms/sq_zp.inc"
+SQZP_END
+        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1, "- Settings to", SETZP_END-1, "- Cloakroom to", CRZP_END-1, "- When to stop to", STZP_END-1, "- Pack the bag to", PBZP_END-1, "- Squeeze the picture to", SQZP_END-1
+        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4 || SETZP_END > $F4 || CRZP_END > $F4 || STZP_END > $F4 || PBZP_END > $F4 || SQZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -140,10 +146,15 @@ ZPEND   = TWZP_END              ; the deepest block, for the tests' stack check
         include "rooms/pb.inc"
         ECHO "slice 10, Pack the bag:", [$F800 - *]d, "bytes free"
 
-; The empty slices, up to the fixed one.
-        org 11 * $800
+        org SL_SQ * $800
         rorg $F000
-        ds (SLICES - 12) * $800, $FF
+        include "rooms/sq.inc"
+        ECHO "slice 11, Squeeze the picture:", [$F800 - *]d, "bytes free"
+
+; The empty slices, up to the fixed one.
+        org 12 * $800
+        rorg $F000
+        ds (SLICES - 13) * $800, $FF
 
         SUBROUTINE              ; the kit's local labels (.s) apart from the last room's
         include "kit_fixed.inc"
