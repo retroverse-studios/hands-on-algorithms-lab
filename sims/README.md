@@ -1,0 +1,8 @@
+# sims/
+
+The Python model of each room, in whole numbers the 6507 can match: the answer key its test compares the cartridge with. A model is not the game and is not on the cartridge. `docs/HANDOVER.md` says how they are used.
+
+| File | Room |
+|---|---|
+| `sr_model.py` | Sorting race. The dice, the three kinds of shelf, the three sorts a comparison at a time, and the room's controls and clock. Run it for each sort's average comparisons on each kind of shelf, and the checks. `tools/make_sr.py` writes its text and tables into the ROM |
+| `fs_model.py` | Fair shuffle. Every run of the dice for both ways, the room's dice and why they are not Sorting race's alone, and many runs of 10,000. `tools/make_fs.py` writes its text and tables into the ROM |

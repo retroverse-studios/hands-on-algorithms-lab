@@ -1,0 +1,44 @@
+# Hands-on Algorithms Lab
+
+A cartridge for the Atari 2600 of everyday problems and the algorithms that solve them: sorting a shelf, finding a word in a dictionary, packing a bag, knowing when to stop looking, queueing at the shop. Each room is one idea you can play with.
+
+It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retroverse.studio/) and Hands-on Security Lab, and is built on the same framework, the lab kit. No processor in the cartridge: the console's 6507 does every sum.
+
+**Status, 2026-11-30:** a menu of ten rooms, two built.
+
+- **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
+
+- **Fair shuffle**: three cards shuffled ten thousand times two ways. The obvious way (swap each card with any card) has 27 runs of the dice for 6 orders, and its bars end a quarter apart; Fisher-Yates's sit level. A run takes 36 seconds, with a riffle of noise and the word SHUFFLING to show it is working. It passes its test, and has been seen in one emulator.
+
+The other eight open a page saying what the room will be. `docs/ideas.md` has the list.
+
+## Build and check
+
+Needs dasm and Python 3 with Pillow.
+
+```
+make            # build/hands-on-algorithms-lab.bin, 128K, cartridge type 3E
+make test       # the menu, every page and every room, in a cycle-exact 6507
+make release    # copy the ROM to downloads/ for the browser player
+make run ARGS="--frames 300 fire@60 fire@120"    # frame by frame, with a profiler
+```
+
+To play in a browser: `make release`, then `python3 -m http.server` in this folder, and open `http://localhost:8000/play/`. `python3 kit/tools/check_page.py` checks in headless Chrome that the player runs the ROM. In another emulator, tell it the cartridge type: 3E.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/` | The cartridge: `main.asm`, the room table, and the rooms in `src/rooms/` |
+| `tools/rooms.py` | The rooms' names and pages, written into the menu and help pages |
+| `tools/make_sr.py`, `tools/make_fs.py` | Each built room's text and tables, written into the ROM from its model |
+| `play/`, `downloads/` | The browser player (Stellerator, by Christian Speckner: `play/LICENSE-stellerator.md`), and the ROM it plays |
+| `assets/` | Screenshots of the cartridge |
+| `tests/` | Tests that drive the cartridge with the joystick in the kit's 6507 |
+| `sims/` | Each room's Python model, the answer key its test checks against |
+| `docs/` | The concept, the ideas, the plan, decisions, sources, and a spec per room |
+| `kit/` | A copy of the lab kit. Not edited here |
+
+## Credits
+
+Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them. Code under the MIT licence; documents under CC BY-NC-SA 4.0.

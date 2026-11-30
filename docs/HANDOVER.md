@@ -1,0 +1,61 @@
+# Handover: Hands-on Algorithms Lab
+
+Written 2026-11-30, when the folder was set up from the session that builds Hands-on AI Lab, and brought up to date the same day when Sorting race was built. For whoever picks this up next, person or AI. Michael Borck sets the direction and decides.
+
+## What exists
+
+Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
+
+| Folder | What |
+|---|---|
+| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
+| `ai-on-the-2600` | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
+| `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
+| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, two built: Sorting race and Fair shuffle |
+
+In this folder:
+
+- `make` builds `build/hands-on-algorithms-lab.bin`, 128K, cartridge type 3E. `make test` passes in about 2 minutes 10 seconds, most of it the two rooms' tests.
+- `tools/rooms.py` is the list of rooms: the menu's names and each room's page. The Makefile writes `cart_menu.inc` and `help.inc` from it into `build/gen/`, and `tests/test_scaffold.py` reads it, so the words are in one place.
+- **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`, which also gives the menu its room number.
+- **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
+- `src/rooms/soon.inc` is the room every other entry opens for now. It shows the page for the entry it came from. It finds out which by reading the first byte of the rooms' variables, which is where the menu keeps its choice (`msel`) and is not cleared between rooms. If that ever changes in the kit, every entry will show the first page, and the test will say so.
+- `kit/` is a copy of the lab kit, at kit f2d37a9. **Do not edit it here.**
+- `docs/00-original-concept.md` is Michael's words; `docs/ideas.md` the rooms; `docs/01-plan.md` the plan; `docs/decisions.md` what is settled; `docs/sources.md` where claims come from.
+- The browser player is in `play/` and runs (`make release`, then `kit/tools/check_page.py`). Screenshots in `assets/`.
+- No git history yet, no GitHub repository, no landing page.
+
+## Read, in this order
+
+1. `kit/KIT.md`. All of it. It is the contract for a room, and its last section is a list of mistakes already made once.
+2. `docs/ideas.md`, then `docs/01-plan.md`.
+3. One finished room in the AI lab, with its model and test, to see the pattern whole. The Chaos game is the shortest: `../ai-on-the-2600/src/rooms/chaos.inc`, `sims/chaos_model.py`, `tests/test_chaos.py`, `docs/rooms/chaos-game.md`. For a room that animates a long piece of work cut into passes, the security lab's Crack Time: `../hands-on-security-lab/src/rooms/ct.inc`.
+4. The atari-2600 skill, if working as Claude: its checker runs ROMs without a window (`--cart 3E` for these), and its `gotchas.md` holds what was learned the hard way.
+
+## How a room is made
+
+Every room in the other two labs went through the same steps, and every bug found was found by them.
+
+1. **A Python model first**, in `sims/`, in whole numbers the 6507 can do exactly. Its "wait, what?" moment is checked as numbers before any 6507 code exists. `docs/sources.md` lists the numbers each model must confirm.
+2. **The 6507 code**, in units of work that each fit the time left in a frame. Each unit's longest time is measured with `make run`, never guessed. Add the room's routines to `WATCH` in the Makefile.
+3. **A test that drives the room with the joystick** in the kit's 6507 and compares its variables and picture with the model's, exactly, plus every frame 262 lines.
+4. **A look at the screen** in a second emulator, because the 6507 model draws nothing.
+5. **The room's spec** in `docs/rooms/`, with what was measured.
+6. **Wire it in**: a slice and room number in `src/main.asm` and `src/cart_rooms.inc`, its entry in `MenuRoom` (in `tools/rooms.py`, which now writes `ROOM_SOON` for every entry), and its page turned into a help page saying how to play.
+
+## Things to know
+
+- **The kit is shared**, and other sessions work on the other labs at the same time. A change to the kit is made in `../atari-lab-kit`: look at its `git status` first, change one thing, `make test` there, commit, add a line to its `CHANGES.md`, then copy it in here with `python3 ../atari-lab-kit/tools/vendor.py .`. `make test` here fails if `kit/` was edited in place.
+- **A room has 86 bytes of memory**, `ROOMZP` to `$F3`, and a 2K slice; more slices and cartridge RAM by the patterns in the AI lab (Tiny GPT uses seven slices). The low bytes of `pSL`, `pSH`, `pDL`, `pDH` are scratch; **never their high bytes**, which the kit sets once and the multiply needs. Breaking that once in the AI lab broke every room that multiplies, after a visit.
+- **The help slice has 278 bytes free**, and a page is 175. A built room's help page takes its Soon page's place, so the ten fit; an eleventh room needs its text somewhere else.
+- **A room with a kernel of its own cannot show a help page in the same room**: the kit's picture is not drawn. The security lab's Defence in Depth is two rooms for that reason.
+- **Michael's rules for these cartridges**: no ARM or other processor in the cartridge; any bank switching is fine; paddles, SaveKey and AtariVox are welcome. He owns an UnoCart, a PlusCart and a Harmony.
+- **Record as you go**: `docs/decisions.md` for what Michael decides, in his words; `docs/sources.md` for where each claim comes from and whether it was measured, read or remembered.
+- **Writing**: plain words, no dashes for punctuation, say what is built and what is not.
+- **Commit and push only when Michael asks.** Ask before making a GitHub repository, and whether it is public.
+
+## Next tasks, suggested
+
+1. Michael plays Sorting race and Fair shuffle and says what to change (decisions 12 and 13 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
+2. The next room, smallest first: Higher or lower, then Tower of discs and Cloakroom.
+3. A git repository, and on Michael's word a GitHub one and a landing page, like the security lab's.

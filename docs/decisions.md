@@ -1,0 +1,71 @@
+# Decision log
+
+The live record of what is settled and what is not. Add to it. Do not rewrite history in it.
+
+"Accepted" means Michael chose it. "Proposed" means the docs assume it and he has not yet said yes. "Open" means nobody has chosen.
+
+## 1. A third cartridge, for algorithms, in a sibling folder
+
+**Status:** Accepted, 2026-11-29 and 2026-11-30. Michael asked whether sorting belonged "in another cartiage (we have this on AI and the other Secrurtiy)", and whether to make "Another siblin folder with the ideas and I start that in another thread?". Then: "lets start on hands-on-algorithms-lab cartiage".
+
+So: sorting and the like are here; the travelling salesman stays in Hands-on AI Lab as Shortest route, since it is AI search.
+
+## 2. The name: Hands-on Algorithms Lab
+
+**Status:** Accepted, 2026-11-30, in the folder's name Michael used: `hands-on-algorithms-lab`. The menu's title is HANDS-ON ALGORITHMS LAB.
+
+## 3. Algorithms for everyday life, not a course
+
+**Status:** Accepted in spirit, 2026-11-29: "now iport CS algorithms or something (somethign cooler that CS Algorights) Algorithsm for LIfe or something". Each room is an everyday problem first and its algorithm second. Nothing is named after the book *Algorithms to Live By*, whose ground this shares.
+
+## 4. Built on the lab kit, shared with the other two labs
+
+**Status:** Accepted, as for Hands-on Security Lab (its decision 2). The framework is `../atari-lab-kit`. This cartridge keeps a copy in `kit/`, never edited in place.
+
+## 5. No processor in the cartridge
+
+**Status:** Accepted for these cartridges, 2026-11-29, in Hands-on AI Lab's decision 8: "so long as not using ARM, let's give this the best experience." Any bank switching and any amount of RAM. Paddles, SaveKey and AtariVox are allowed.
+
+## 6. The house rules
+
+**Status:** Proposed, 2026-11-30. Accepted for Hands-on AI Lab as its decision 17, and assumed in the security lab: one idea per room, playable in 90 seconds, a named "wait, what?" moment, a spec per room. `01-plan.md` lists them.
+
+## 7. The ten rooms on the menu, and a page for each until it is built
+
+**Status:** Proposed, 2026-11-30. The ten are the ones suggested to Michael on 2026-11-29; he did not pick among them. Until a room is built, its entry opens a page saying what it will be and NOT BUILT YET, so the cartridge can be shown from the first day and the menu is the plan.
+
+## 8. 128K, the 3E format, like the other two
+
+**Status:** Proposed, 2026-11-30. 64 slices of 2K, four used. Plenty of room; the kit's tools and the browser player already handle it.
+
+## 9. Which room first
+
+**Status:** Taken as Sorting race, 2026-11-30, and built. Michael: "PLease read this spec and start build the cartiage and room." He named no room, so the one proposed here was built. If he wanted another first, Sorting race still stands as a room.
+
+Fair shuffle is the smallest, if a quick second room is wanted.
+
+## 12. How Sorting race is played
+
+**Status:** Proposed, 2026-11-30, in building it. Not yet seen by Michael. `docs/rooms/sorting-race.md` has all of it.
+
+- Three shelves side by side, fifteen bars each, the same order on each. All three sorts go at one comparison a tick, 7.5 ticks a second, so the race is in comparisons, not in the 6507's time.
+- Three kinds of shelf on the knob: shuffled, nearly sorted, backwards. No "in order" kind: nearly sorted makes the point and is less of a trick.
+- Bubble sort stops at a pass with no swap. Insertion sort swaps a bar leftwards. Quicksort is the plain one, Lomuto's partition with the first bar as pivot, smaller pile first.
+- No sound yet.
+
+## 13. Fair shuffle next, and how it is played
+
+**Status:** Fair shuffle taken as the second room, 2026-11-30. Michael: "Let keep working through the list of algorithmns for this cartigage. What the next room?" The plan's order is smallest first, and Fair shuffle is first in it. How it plays is proposed, not yet seen by Michael; `docs/rooms/fair-shuffle.md` has all of it.
+
+- Three cards, ten thousand pairs of shuffles, the obvious way and Fisher-Yates from the same dice, side by side: the obvious way's bars grow up, Fisher-Yates's down, from one row of labels.
+- The bars' scale is fixed, so a fair share ends at the dotted line. Scaling them to the shuffles so far is the obvious next change, if the gap should show sooner.
+- **Slow is fine, as long as it shows it is working.** Michael, 2026-11-30: "I am okay with slow, but is there some visualy indication that something is happening?" So the status line says SHUFFLING (or PAUSED, FINISHED, FIRE: GO), and a short riffle of noise plays at each redraw of the numbers.
+- **Its dice add a Weyl sequence to Sorting race's xorshift.** The xorshift alone repeats within one run of 10,000 and made the counts far too even (`docs/sources.md`). Sorting race keeps the plain xorshift: it rolls a few dozen times a shelf.
+
+## 10. Darts for pi, Peg board and Random walkers: which cartridge
+
+**Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".
+
+## 11. Worked on in its own session
+
+**Status:** Accepted, 2026-11-30. Michael: "PLease document hand-on-algorithms in a sibling folder and I will work on that in a different session." Hands-on AI Lab carries on in the session that set this folder up.

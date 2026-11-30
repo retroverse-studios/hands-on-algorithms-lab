@@ -1,0 +1,82 @@
+; Hands-on Algorithms Lab: a menu of rooms, each an everyday problem and the
+; algorithm that solves it. Built on the lab kit (kit/KIT.md explains every
+; part). A room not built yet is opened as Soon, which shows the help page
+; of the room that will be there.
+
+        processor 6502
+
+SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's fixed slice
+SL_MENU         = 0             ; the menu, room 0
+SL_SQUARES      = 1             ; the multiply's tables: the kit needs this slice
+SL_DATA         = 2             ; help pages: the kit reads them from this slice
+SL_SOON         = 3
+SL_SR           = 4             ; Sorting race
+SL_FS           = 5             ; Fair shuffle
+
+        include "kit_defs.inc"
+
+NITEMS          = 10            ; entries on the menu, 1 to 36, four to a page
+ROOM_SOON       = 1             ; room numbers: the order of the tables in cart_rooms.inc
+ROOM_SR         = 2
+ROOM_FS         = 3
+HELP_SR         = 0             ; help page numbers: a room's place on the menu, from 0
+HELP_FS         = 9
+
+; Each room's variables, laid over one another from ROOMZP. Only one room
+; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
+        org ROOMZP
+        include "kit_menu_zp.inc"
+MENUZP_END
+        org ROOMZP
+        include "rooms/soon_zp.inc"
+SOONZP_END
+        org ROOMZP
+        include "rooms/sr_zp.inc"
+SRZP_END
+        org ROOMZP
+        include "rooms/fs_zp.inc"
+FSZP_END
+        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1
+        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4
+            ECHO "a room's variables leave under 12 bytes for the stack"
+            ERR
+        ENDIF
+ZPEND   = SRZP_END              ; the deepest block, for the tests' stack check
+
+        seg code
+
+        org SL_MENU * $800
+        rorg $F000
+        include "kit_menu.inc"
+        ECHO "slice 0, the menu:", [$F800 - *]d, "bytes free"
+
+        org SL_SQUARES * $800
+        rorg $F000
+        include "squares.inc"   ; 2K exactly
+
+        org SL_DATA * $800
+        rorg $F000
+        include "help.inc"
+        ECHO "slice 2, help pages:", [$F800 - *]d, "bytes free"
+
+        org SL_SOON * $800
+        rorg $F000
+        include "rooms/soon.inc"
+        ECHO "slice 3, Soon:", [$F800 - *]d, "bytes free"
+
+        org SL_SR * $800
+        rorg $F000
+        include "rooms/sr.inc"
+        ECHO "slice 4, Sorting race:", [$F800 - *]d, "bytes free"
+
+        org SL_FS * $800
+        rorg $F000
+        include "rooms/fs.inc"
+        ECHO "slice 5, Fair shuffle:", [$F800 - *]d, "bytes free"
+
+; The empty slices, up to the fixed one.
+        org 6 * $800
+        rorg $F000
+        ds (SLICES - 7) * $800, $FF
+
+        include "kit_fixed.inc"

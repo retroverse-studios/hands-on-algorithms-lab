@@ -1,0 +1,41 @@
+# Sources
+
+Where each claim in this folder comes from, and how it was read.
+
+## 1. Measured
+
+| Claim | Where it comes from |
+|---|---|
+| The cartridge builds to 131,072 bytes. The menu's title and three pages; each of the ten entries opens its page, word for word as `tools/rooms.py` has it; SELECT goes back from each; every frame 262 lines; no read or write out of bounds | `tests/test_scaffold.py` in the kit's 6507, run 2026-11-30 |
+| The menu and Sorting race's page look as they should | Screenshots from the atari-2600 checker's emulator (6502.ts, `--cart 3E`), frames 60 and 180, looked at by Claude, 2026-11-30. Not Stella, not Gopher2600, not a console |
+| Free space: menu slice 1,266 bytes, help pages 278, Soon 2,013, fixed slice 399 | dasm's output, 2026-11-30 |
+| Free space after Sorting race: its slice 246 bytes, fixed slice 285; its variables end at $F0 | dasm's output, 2026-11-30 |
+| Sorting race: the cartridge's shelves, sorts, counts, places, clock and dice are the model's on about 13,000 frames, and every dot of its picture is the model's whenever drawn; nearly sorted puts insertion first and quicksort last, backwards ties all three at 105, on the cartridge | `tests/test_sr.py` in the kit's 6507, 2026-11-30 |
+| Sorting race's units: deal 10.2 ticks, a comparison 5.3, a bar 23.3, a piece of text 27.9 at most | `make run`, 1,300 frames, 2026-11-30. The deal's worst case is worked out from the model, not measured: `docs/rooms/sorting-race.md` |
+| Sorting race on screen: the help page, a shelf ready, racing, and the end of a shuffled and a nearly sorted race | Screenshots from the atari-2600 checker's emulator (`--cart 3E`), two frames laid over each other with `kit/tools/look.py`, looked at by Claude, 2026-11-30. In `assets/` |
+| Fair shuffle: the cartridge's twelve counts, state and chosen order are the model's after every frame (about 4,700), its dice the model's at the end of a run, and every dot of its picture the model's whenever drawn. A run of 10,000 takes 2,142 frames, 36 seconds; the riffle's sound registers are the model's every frame, sounding on 534 frames of a run; at its end the obvious way's bars were 14, 17, 18, 18, 14, 14 rows and Fisher-Yates's 15 to 16, against a fair line at 16 | `tests/test_fs.py` in the kit's 6507, 2026-11-30 |
+| Fair shuffle's units: a bar 18.2 ticks, a piece of text 30.2, a piece drawn once 25.4; a roll 62 cycles and a count 98 | `make run` over a whole run, 2026-11-30 |
+| Fair shuffle on screen: help page, ready, a run part way, a run done; and the riffle's register writes, 2 frames on in every 8 while shuffling | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
+| The browser player in `play/` runs the ROM and shows the menu | `kit/tools/check_page.py` in headless Chrome, 2026-11-30 |
+
+## 2. Remembered, to be checked by each room's model
+
+These are the "wait, what?" moments in `ideas.md`. They are standard results, written from memory on 2026-11-30 and not yet looked up or computed. Each room's model must reproduce its number before the room is built.
+
+| Claim | What will check it |
+|---|---|
+| Binary search finds one of a million in at most 20 guesses (2^20 = 1,048,576) | Arithmetic; the room's model |
+| Optimal stopping: look at the first n/e (about 37%), then take the next better; it gets the very best about 37% of the time, near enough whatever n is | The room's model, by counting every order for small n and sampling for large |
+| With 365 pegs the chance of a shared peg passes a half at 23 coats (the birthday problem) | The room's model, exactly |
+| The Towers of Hanoi take 2^n − 1 moves: 1,048,575 for 20 discs, about 12 days at a move a second | Arithmetic |
+| The obvious shuffle of 3 cards (swap each with any of the 3) has 27 equally likely runs for 6 orders, so it cannot be fair; Fisher-Yates has 6 for 6 | **Confirmed** by `sims/fs_model.py` listing every run, 2026-11-30: the obvious way gives ABC 4, ACB 5, BAC 5, BCA 5, CAB 4, CBA 4 of 27; Fisher-Yates 1 of 6 each |
+| Sorting race's 16-bit xorshift is too even for 10,000 shuffles: across 60 runs Fisher-Yates's counts spread 192 about a fair share where chance gives 1,389, because a run takes more rolls than its 65,535 seeds. With a Weyl sequence added, 1,515 | `sims/fs_model.py`, 2026-11-30. Measured in the model, not on the cartridge |
+| Queue waits grow out of proportion as the tills get busier, and one shared line beats a line per till | The room's model, by simulation with the same arrivals for both |
+| A plain quicksort (first item as the pivot) is at its slowest on a shelf already in order; insertion sort at its fastest | **Confirmed** by `sims/sr_model.py`, 2026-11-30: in order, bubble 14, insertion 14, quicksort 105. Nearly sorted (two neighbour swaps), averages over 3,000 shelves: insertion 16, bubble 28, quicksort 93, insertion first and quicksort last every time. Shuffled: bubble 99, insertion 64, quicksort 46. Backwards: 105 each |
+
+## 3. Read
+
+| Claim | How it was read |
+|---|---|
+| The kit's contract, routines and timings | `kit/KIT.md`, kit f2d37a9 |
+| *Algorithms to Live By*, by Brian Christian and Tom Griffiths (2016), covers optimal stopping, sorting, caching, scheduling and more as everyday problems | Remembered. Named so that this cartridge does not copy its title. Not read for this project |
