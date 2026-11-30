@@ -6,7 +6,7 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
 
-**Status, 2026-11-30:** a menu of ten rooms, nine built.
+**Status, 2026-11-30:** a menu of ten rooms, all built.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
 
@@ -18,8 +18,9 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 - **Cloakroom**: hashing. Each coat's peg is worked out from its owner's name. With 365 pegs, two names want the same peg after about 24 coats on average, where most people guess far more. It passes its test, and has been seen in one emulator.
 - **Squeeze the picture**: run-length encoding, on the console's own picture. Draw with the cursor, or press RESET for a ready-made picture, and see the size of the picture kept as runs. The house squeezes to 22% of the raw 576 bytes; noise comes out at about 400%, bigger than the raw. It passes its test, and has been seen in one emulator.
 - **One queue or many**: queueing. The same shoppers come to two shops of four tills, one with a single line and one with a line at each till. The single line waits less every day; at 95% busy the waits are about three times those at 80%. It passes its test, and has been seen in one emulator.
+- **Shortest way home**: Dijkstra's algorithm. A town of 24 places and roads drawn to scale; the spread from home settles the nearest place first, and the first time it settles a place, that way is the shortest. To the far corner it settles all 24 first. It passes its test, and has been seen in one emulator.
 
-The other one opens a page saying what the room will be. `docs/ideas.md` has the list.
+`docs/ideas.md` has more rooms for later.
 
 **Settings**, last on the menu, chooses how the picture is drawn. Lines, at power on, draw every dot on every frame and look right on any screen. Flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor: on a 30 Hz monitor it shows only half the letters.
 
@@ -42,7 +43,7 @@ To play in a browser: `make release`, then `python3 -m http.server` in this fold
 |---|---|
 | `src/` | The cartridge: `main.asm`, the room table, and the rooms in `src/rooms/` |
 | `tools/rooms.py` | The rooms' names and pages, written into the menu and help pages |
-| `tools/make_sr.py`, `make_bs.py`, `make_tw.py`, `make_fs.py` | Each built room's text and tables, written into the ROM from its model |
+| `tools/make_*.py` | Each built room's text and tables, written into the ROM from its model |
 | `play/`, `downloads/` | The browser player (Stellerator, by Christian Speckner: `play/LICENSE-stellerator.md`), and the ROM it plays |
 | `index.html`, `assets/`, `art/` | The landing page; the cartridge's screenshots and the painting; how the painting was made |
 | `tests/` | Tests that drive the cartridge with the joystick in the kit's 6507 |

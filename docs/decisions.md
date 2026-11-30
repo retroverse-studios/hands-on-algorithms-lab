@@ -132,6 +132,15 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - A few shoppers have big trolleys (20 to 32 minutes among mostly 2 to 9), which is what makes a line at each till lose.
 - A day is 3,000 minutes, so a day ends with a verdict; over 200 days the one line won every one, at every level.
 
+## 23. Shortest way home, as the tenth room
+
+**Status:** Built 2026-11-30, under decision 19 (Michael: "build all five withough stopping"). How it plays is proposed, not yet seen by him; `docs/rooms/shortest-way-home.md` has all of it.
+
+- A town of 24 places, six by four at uneven spacings, roads drawn to scale so a road's length is what the eye sees; no numbers on the map.
+- Every place keeps its road left, up or both, so the town is never cut in two and some roads are missing.
+- The player chooses where to go with the stick before the spread; the spread stops when that place is settled, and the way is drawn. The far corner, the start, is always last, so the help says "nearest place first" and the player can see it.
+- One trip, not the travelling salesman's tour of Hands-on AI Lab: said in the spec and on the landing page, as the help page has no room.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

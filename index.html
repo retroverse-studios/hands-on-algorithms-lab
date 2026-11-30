@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. In One queue or many, Space opens and pauses the shops, up and down choose how busy, and left and right how fast. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. In One queue or many, Space opens and pauses the shops, up and down choose how busy, and left and right how fast. In Shortest way home, the stick chooses where to go, Space spreads from home and pauses, and RESET makes a new town. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Nine are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>All ten are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -220,13 +220,14 @@ footer p { max-width: 48rem; }
       <div class="where">Hashing</div>
       <p><b>Each coat's peg is worked out from its owner's name,</b> so it is found again at once. But how many coats before two names want the same peg? With 365 pegs, about 24 on average, far sooner than people guess. Fewer pegs, and it comes only a little sooner.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 7</span><span class="b-no">7</span>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 7</span><span class="b-no">7</span>
         <span class="b-title" style="font-size:8.8cqw">Shortest Way Home</span><span class="b-tag">Nearest first</span><span class="b-rules"></span>
-        <span class="b-window">Not built yet</span></span>
-      <div class="no">07 &middot; Not built yet</div>
+        <img src="assets/home-spreading.png" alt="A town of roads, the places near home boxed, LOOKED AT 10 OF 24"></span>
+      <div class="no">07 &middot; Playable</div>
       <h3>Shortest way home</h3>
-      <p><b>The quickest way across town, by Dijkstra's algorithm.</b> A frontier spreads out from home, nearest first, and the first time it reaches a place, that route is the shortest.</p>
+      <div class="where">Dijkstra's algorithm</div>
+      <p><b>The quickest way across town:</b> spread out from home, settling the nearest place first, and the first time a place is settled, the way to it is the shortest. Ask for the far corner and it settles all 24 places first; ask for one near home and it is done after a handful. One trip, not the travelling salesman's tour of Hands-on AI Lab.</p>
     </li>
     <li class="later">
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 8</span><span class="b-no">8</span>

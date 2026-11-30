@@ -11,7 +11,7 @@ Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
 | `hands-on-ai-lab` (was `ai-on-the-2600`) | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
 | `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
-| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, nine built: Sorting race, Higher or lower, Pack the bag, When to stop, One queue or many, Cloakroom, Squeeze the picture, Tower of discs and Fair shuffle; and Settings |
+| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, all built: Sorting race, Higher or lower, Pack the bag, When to stop, One queue or many, Cloakroom, Shortest way home, Squeeze the picture, Tower of discs and Fair shuffle; and Settings |
 
 In this folder:
 
@@ -23,6 +23,7 @@ In this folder:
 - **Pack the bag** is built: `src/rooms/pb.inc`, `sims/pb_model.py`, `tests/test_pb.py`, `docs/rooms/pack-the-bag.md`, in slice 10. It added nothing to the fixed slice. It multiplies small numbers by shift and add in its own slice, as the kit's multiply is left out.
 - **Squeeze the picture** is built: `src/rooms/sq.inc`, `sims/sq_model.py`, `tests/test_sq.py`, `docs/rooms/squeeze-the-picture.md`, in slice 11. It added nothing to the fixed slice: it draws with the kit's `Plot`, `Unplot` and cursor, and reads the picture with `PicGet`. Its variables start `RL`, as `SQ` names are already the kit's.
 - **One queue or many** is built: `src/rooms/qu.inc`, `sims/qu_model.py`, `tests/test_qu.py`, `docs/rooms/one-queue-or-many.md`, in slice 12. Its variables take all 85 bytes a room has, to $F3; `ZPEND` in `src/main.asm` now names them for the tests' stack check. Nothing added to the fixed slice. Its text unit borrows the kit's multiply pointers (`pSL` to `pDH`) as scratch, safe because it does not draw.
+- **Shortest way home** is built: `src/rooms/sw.inc`, `sims/sw_model.py`, `tests/test_sw.py`, `docs/rooms/shortest-way-home.md`, in slice 13. Its variables take all 85 bytes a room has, and start `WH` (`HM` and `SW` names are the TIA's and RIOT's). Nothing added to the fixed slice. Its first town is built when the player enters, so its test finds the seed by trying every frame count.
 - **When to stop** is built: `src/rooms/st.inc`, `sims/st_model.py`, `tests/test_st.py`, `docs/rooms/when-to-stop.md`. Its bars are drawn with Sorting race's `SortBar`; it added nothing to the fixed slice. Its variables are 84 of the 85 bytes a room has.
 - **Cloakroom** is built: `src/rooms/cr.inc`, `sims/cr_model.py`, `tests/test_cr.py`, `docs/rooms/cloakroom.md`, and `PicGet` in `src/cart_fixed.inc`, which reads a byte of the picture back. **The fixed slice has 183 bytes free.**
 - **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
@@ -65,5 +66,5 @@ Every room in the other two labs went through the same steps, and every bug foun
 ## Next tasks, suggested
 
 1. Michael plays the three rooms and says what to change (decisions 12, 13, 15 and 16 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
-2. The next room: Shortest way home, the last.
+2. All ten rooms are built. Next: Michael plays them, in Stella and on a console, and says what to change.
 3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.
