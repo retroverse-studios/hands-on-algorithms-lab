@@ -2,6 +2,30 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-11-30: the multiply and the shaded squares may be left out
+
+A cartridge may define `KIT_NO_MULTIPLY`, and the multiply is left out of the fixed slice and needs no `SL_SQUARES` slice, or `KIT_NO_CELLS`, and `DrawCell` and its table of shades are left out. Asked for by Hands-on Algorithms Lab, which uses neither and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-lean`.
+
+A cartridge has nothing to change: without them the kit builds byte for byte as before.
+
+## 2026-11-30: scanlines or flicker, chosen while it runs
+
+A cartridge may define `KIT_DISPLAY_SWITCH`: the kit then has both kernels, and a zero-page variable `flicker` chooses between them each frame, 0 (power on) for scanlines. Asked for by Phosphor Deep, for an options page. `KIT.md`, "Scanlines, not flicker". About 160 bytes of the fixed slice. Tested by `make -C example test-display-switch`.
+
+A cartridge has nothing to change: without `KIT_DISPLAY_SWITCH` the kit builds byte for byte as before, with or without `KIT_SCANLINES`. One that opts in gets one more kit variable, so its rooms' variables start a byte later.
+
+## 2026-11-30: scanlines, not flicker
+
+A cartridge may define `KIT_SCANLINES`, and its picture is drawn on every frame, the even strips on each row's top scanline and the odd strips on its bottom one, instead of half the strips a frame at 30 Hz. Asked for by Phosphor Deep, whose text screen flickered. `KIT.md`, "Scanlines, not flicker". Tested by `make -C example test-scanlines`: the example's test on a scanline build, and its screens against the flicker build's, dot for dot.
+
+A cartridge has nothing to change: without `KIT_SCANLINES` the kit builds byte for byte as before. A cartridge that opts in must not rely on the missiles keeping their place through the kit's picture.
+
+## 2026-11-30: the table of rooms may leave the fixed slice
+
+A cartridge may define `ROOMTAB_SLICE` and include `cart_rooms.inc` in that slice itself, and then its rooms cost no fixed slice: each was 7 bytes there. Asked for by Hands-on AI Lab, which had 16 bytes left and about 20 rooms still to build. `KIT.md`, "Room for more rooms". The example is tested both ways (`make -C example test-roomtab`).
+
+A cartridge has nothing to change: without `ROOMTAB_SLICE` the kit is as it was, the same size, the table read in a new order. A cartridge that opts in must also put `ROOMTAB_SLICE` in the window before any read of its own of `RoomSlice`.
+
 ## 2026-11-29: quiet when a room starts
 
 The kit sets `AUDV0` and `AUDV1` to 0 whenever a room starts, the menu included. A room may now make sound by writing the sound registers from its work, and SELECT in the middle of a note leaves no drone behind. `KIT.md`, "Sound". Six bytes of the fixed slice.

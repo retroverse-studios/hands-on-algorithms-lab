@@ -7,26 +7,32 @@
 
 SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's fixed slice
 SL_MENU         = 0             ; the menu, room 0
-SL_SQUARES      = 1             ; the multiply's tables: the kit needs this slice
+SL_SET          = 1             ; Settings: lines or flicker
 SL_DATA         = 2             ; help pages: the kit reads them from this slice
 SL_SOON         = 3
 SL_SR           = 4             ; Sorting race
 SL_FS           = 5             ; Fair shuffle
 SL_BS           = 6             ; Higher or lower
 SL_TW           = 7             ; Tower of discs
+KIT_DISPLAY_SWITCH = 1          ; lines or flicker, the player chooses in Settings (kit/KIT.md)
+KIT_NO_MULTIPLY = 1             ; no room multiplies: no tables, and slice 1 is free
+KIT_NO_CELLS    = 1             ; no room shades squares
+ROOMTAB_SLICE   = SL_MENU       ; the table of rooms in the menu's slice, not the fixed one
 
         include "kit_defs.inc"
 
-NITEMS          = 10            ; entries on the menu, 1 to 36, four to a page
+NITEMS          = 11            ; entries on the menu, 1 to 36, four to a page
 ROOM_SOON       = 1             ; room numbers: the order of the tables in cart_rooms.inc
 ROOM_SR         = 2
 ROOM_FS         = 3
 ROOM_BS         = 4
 ROOM_TW         = 5
+ROOM_SET        = 6
 HELP_SR         = 0             ; help page numbers: a room's place on the menu, from 0
 HELP_FS         = 9
 HELP_BS         = 1
 HELP_TW         = 8
+HELP_SET        = 10
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
 ; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
@@ -48,8 +54,11 @@ BSZP_END
         org ROOMZP
         include "rooms/tw_zp.inc"
 TWZP_END
-        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1
-        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4
+        org ROOMZP
+        include "rooms/set_zp.inc"
+SETZP_END
+        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1, "- Settings to", SETZP_END-1
+        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4 || SETZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -60,11 +69,13 @@ ZPEND   = TWZP_END              ; the deepest block, for the tests' stack check
         org SL_MENU * $800
         rorg $F000
         include "kit_menu.inc"
+        include "cart_rooms.inc"
         ECHO "slice 0, the menu:", [$F800 - *]d, "bytes free"
 
-        org SL_SQUARES * $800
+        org SL_SET * $800
         rorg $F000
-        include "squares.inc"   ; 2K exactly
+        include "rooms/set.inc"
+        ECHO "slice 1, Settings:", [$F800 - *]d, "bytes free"
 
         org SL_DATA * $800
         rorg $F000
@@ -101,4 +112,5 @@ ZPEND   = TWZP_END              ; the deepest block, for the tests' stack check
         rorg $F000
         ds (SLICES - 9) * $800, $FF
 
+        SUBROUTINE              ; the kit's local labels (.s) apart from the last room's
         include "kit_fixed.inc"

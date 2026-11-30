@@ -4,7 +4,7 @@
 
 The menu's title and its pages, then every entry: fire opens its room, on
 the page tools/rooms.py has for it, word for word (a built room's help
-page, or what a room not built yet will be), and SELECT goes back to the
+page, or what a room not built yet will be, or Settings' page), and SELECT goes back to the
 menu. Every frame 262 lines.
 """
 import os, sys
@@ -12,9 +12,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "sims"))
 from labtest import Lab, report     # noqa: E402
 from make_font import G             # noqa: E402
 import rooms                        # noqa: E402
+import set_model                    # noqa: E402
 
 LINE_ROWS = (24, 32, 40, 48)        # the menu's four entries a page
 
@@ -40,7 +42,10 @@ def main():
         lab.press(fire=True)
         lab.frames(60)
         page = [lab.text(row, G) for row in rooms.rows(i)]
-        r.append((lab.z("room") == lab.sym[rooms.room(i)] and page == rooms.page(i),
+        want = rooms.page(i)
+        if i == set_model.ITEM:         # Settings marks its choice on its page
+            want = [t for _, t in set_model.Room(lab.z("flicker")).lines()]
+        r.append((lab.z("room") == lab.sym[rooms.room(i)] and page == want,
                   f"entry {i + 1}, {mark!r}: its page, {page[0].strip()!r} ... {page[-2].strip()!r}"))
         lab.press(select=True)
         lab.frames(40)

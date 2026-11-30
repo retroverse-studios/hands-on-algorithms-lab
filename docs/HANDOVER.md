@@ -11,7 +11,7 @@ Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
 | `hands-on-ai-lab` (was `ai-on-the-2600`) | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
 | `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
-| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, four built: Sorting race, Higher or lower, Tower of discs and Fair shuffle |
+| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, four built: Sorting race, Higher or lower, Tower of discs and Fair shuffle; and Settings |
 
 In this folder:
 
@@ -19,10 +19,11 @@ In this folder:
 - `tools/rooms.py` is the list of rooms: the menu's names and each room's page. The Makefile writes `cart_menu.inc` and `help.inc` from it into `build/gen/`, and `tests/test_scaffold.py` reads it, so the words are in one place.
 - **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`, which also gives the menu its room number.
 - **Higher or lower** is built: `src/rooms/bs.inc`, `sims/bs_model.py`, `tests/test_bs.py`, `docs/rooms/higher-or-lower.md`.
-- **Tower of discs** is built: `src/rooms/tw.inc`, `sims/tw_model.py`, `tests/test_tw.py`, `docs/rooms/tower-of-discs.md`, and `PicSpan` and `PicVert` in `src/cart_fixed.inc`. **The fixed slice now has 32 bytes free**: a later room draws with `PicSpan`, `PicVert`, `PicOr` and the kit's routines, and does not add its own there.
+- **Tower of discs** is built: `src/rooms/tw.inc`, `sims/tw_model.py`, `tests/test_tw.py`, `docs/rooms/tower-of-discs.md`, and `PicSpan` and `PicVert` in `src/cart_fixed.inc`. Still, a later room draws with `PicSpan`, `PicVert`, `PicOr` and the kit's routines before it adds its own to the fixed slice.
 - **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
+- **Settings** is the menu's last entry: lines or flicker (`src/rooms/set.inc`, `sims/set_model.py`, `tests/test_set.py`, `docs/rooms/settings.md`, decision 17). The cartridge has both of the kit's kernels (`KIT_DISPLAY_SWITCH`), leaves out the kit's multiply and shaded squares (`KIT_NO_MULTIPLY`, `KIT_NO_CELLS`), and keeps its table of rooms in the menu's slice (`ROOMTAB_SLICE`). **The fixed slice has 215 bytes free.** Slice 1, once the multiply's tables, is Settings'.
 - `src/rooms/soon.inc` is the room every other entry opens for now. It shows the page for the entry it came from. It finds out which by reading the first byte of the rooms' variables, which is where the menu keeps its choice (`msel`) and is not cleared between rooms. If that ever changes in the kit, every entry will show the first page, and the test will say so.
-- `kit/` is a copy of the lab kit, at kit f2d37a9. **Do not edit it here.**
+- `kit/` is a copy of the lab kit, at kit 1e6e188. **Do not edit it here.**
 - `docs/00-original-concept.md` is Michael's words; `docs/ideas.md` the rooms; `docs/01-plan.md` the plan; `docs/decisions.md` what is settled; `docs/sources.md` where claims come from.
 - The browser player is in `play/` and runs (`make release`, then `kit/tools/check_page.py`). Screenshots in `assets/`.
 - On GitHub, public, as `retroverse-studios/hands-on-algorithms-lab`. The landing page is `index.html`, after Hands-on AI Lab's, for `hands-on-algorithms.retroverse.studio` (`CNAME`); its painting and how it was made are in `art/README.md`. When a room is built, its box on the shelf in `index.html` goes from "Not built yet" to a screenshot.

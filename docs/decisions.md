@@ -86,6 +86,14 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - The console solves it, by recursion kept as its own list of jobs; the player chooses the discs (1 to 15) and the speed (1, 10, 60 a second, flat out). No moving discs by hand: in Michael's words the labs are "to showcase with some light interactions".
 - The line under the board gives the time at one move a second, so one disc more is seen to double it.
 
+## 17. Lines or flicker, chosen in Settings
+
+**Status:** Accepted, 2026-11-30. Michael's Stella, on a Dell monitor running at 30 Hz, showed only every other pair of letters: the kit drew half the picture a frame, and the screen showed every other frame. Michael: "I think the issues was the del monitor. If I use the apple laptop screen no black bards", then "Can we havea. setting page, to let the user chose line or flicker".
+
+- A Settings entry, last on the menu. Up: lines, down: flicker. Lines at power on.
+- To make room in the fixed slice for both kernels, the kit gained switches to leave out its multiply and shaded squares, which this cartridge does not use. Michael chose that over lines only or flicker only: "Add a kit switch". Kit commits c280a4f and 1e6e188.
+- The table of rooms moved to the menu's slice (`ROOMTAB_SLICE`), which the rooms still to come need anyway.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

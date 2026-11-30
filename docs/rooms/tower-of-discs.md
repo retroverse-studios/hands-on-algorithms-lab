@@ -80,7 +80,7 @@ The 6507's stack has 12 bytes in this kit, far too few for recursion 15 deep. So
 
 Measured with `make run`, a tower of 15 flat out for 2,100 frames and one of 7 to the end, 2026-11-30. Every frame 262 lines. Flat out is about 1.75 moves a frame: 15 discs take about five minutes.
 
-- **Space**: the room's slice has 522 bytes free. **The fixed slice has 32 bytes free** after `PicSpan` and `PicVert`: later rooms should draw with these, not add their own.
+- **Space**: the room's slice has 522 bytes free. The fixed slice had 32 bytes free after `PicSpan` and `PicVert`; Settings' changes made it 215 (`docs/rooms/settings.md`). Later rooms should still draw with these first.
 - **Text and tables** come from the model through `tools/make_tw.py`.
 
 ## The test

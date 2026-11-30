@@ -16,6 +16,8 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 The other six open a page saying what the room will be. `docs/ideas.md` has the list.
 
+**Settings**, last on the menu, chooses how the picture is drawn. Lines, at power on, draw every dot on every frame and look right on any screen. Flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor: on a 30 Hz monitor it shows only half the letters.
+
 ## Build and check
 
 Needs dasm and Python 3 with Pillow.
