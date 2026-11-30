@@ -199,3 +199,25 @@ PicVert sta mb                  ; the top row
 .done   lda curslice
         sta $3F
         rts
+
+; PicGet: A = the byte of the picture in column of bytes X (0-11), picture
+; row Y (0-79). About 50 cycles. Uses g1 and g2.
+        SUBROUTINE
+PicGet  lda ColWLo,x
+        sta g1
+        lda ColWHi,x
+        and #$FB
+        sta g2                  ; (g1): the read port
+        tya
+        eor #$FF
+        sec
+        adc #79                 ; 79 - row
+        tay
+        lda #RAM_PIC
+        sta $3E
+        lda (g1),y
+        tax
+        lda curslice
+        sta $3F
+        txa
+        rts

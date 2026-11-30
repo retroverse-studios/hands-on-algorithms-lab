@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Four are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Five are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -208,13 +208,14 @@ footer p { max-width: 48rem; }
       <h3>One queue or many</h3>
       <p><b>Shoppers arrive at random at four tills.</b> One shared line beats a line each. And going from 80% busy to 95% busy makes the wait several times longer, not a little longer.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 6</span><span class="b-no">6</span>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 6</span><span class="b-no">6</span>
         <span class="b-title">Cloakroom</span><span class="b-tag">Two coats, one peg</span><span class="b-rules"></span>
-        <span class="b-window">Not built yet</span></span>
-      <div class="no">06 &middot; Not built yet</div>
+        <img src="assets/cloak-clash.png" alt="A grid of pegs with a few coats hung, and the line MOKO HAS IT"></span>
+      <div class="no">06 &middot; Playable</div>
       <h3>Cloakroom</h3>
-      <p><b>Hanging coats where they can be found again: hashing.</b> With 365 pegs, two coats want the same peg after about 23 coats, far sooner than people guess.</p>
+      <div class="where">Hashing</div>
+      <p><b>Each coat's peg is worked out from its owner's name,</b> so it is found again at once. But how many coats before two names want the same peg? With 365 pegs, about 24 on average, far sooner than people guess. Fewer pegs, and it comes only a little sooner.</p>
     </li>
     <li class="later">
       <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 7</span><span class="b-no">7</span>

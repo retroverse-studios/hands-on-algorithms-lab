@@ -6,15 +6,16 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
 
-**Status, 2026-11-30:** a menu of ten rooms, four built.
+**Status, 2026-11-30:** a menu of ten rooms, five built.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
 
 - **Higher or lower**: the console picks a page of a book, you guess and it says higher or lower. Press fire and nothing else and that is halving: any page of a million in 20 guesses at most, and a book twice the size takes one more. It passes its test, and has been seen in one emulator.
 - **Tower of discs**: the Towers of Hanoi, solved by the console by recursion, up to 15 discs. Flat out, 10 discs take 10 seconds and 11 take 20: one disc more doubles it. It passes its test, and has been seen in one emulator.
 - **Fair shuffle**: three cards shuffled ten thousand times two ways. The obvious way (swap each card with any card) has 27 runs of the dice for 6 orders, and its bars end a quarter apart; Fisher-Yates's sit level. A run takes 36 seconds, with a riffle of noise and the word SHUFFLING to show it is working. It passes its test, and has been seen in one emulator.
+- **Cloakroom**: hashing. Each coat's peg is worked out from its owner's name. With 365 pegs, two names want the same peg after about 24 coats on average, where most people guess far more. It passes its test, and has been seen in one emulator.
 
-The other six open a page saying what the room will be. `docs/ideas.md` has the list.
+The other five open a page saying what the room will be. `docs/ideas.md` has the list.
 
 **Settings**, last on the menu, chooses how the picture is drawn. Lines, at power on, draw every dot on every frame and look right on any screen. Flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor: on a 30 Hz monitor it shows only half the letters.
 

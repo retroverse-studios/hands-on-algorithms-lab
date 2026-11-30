@@ -94,6 +94,13 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - To make room in the fixed slice for both kernels, the kit gained switches to leave out its multiply and shaded squares, which this cartridge does not use. Michael chose that over lines only or flicker only: "Add a kit switch". Kit commits c280a4f and 1e6e188.
 - The table of rooms moved to the menu's slice (`ROOMTAB_SLICE`), which the rooms still to come need anyway.
 
+## 18. Cloakroom next, and how it is played
+
+**Status:** Cloakroom taken as the fifth room, 2026-11-30. Michael: "please commit and push, then continue". How it plays is proposed, not yet seen by him; `docs/rooms/cloakroom.md` has all of it.
+
+- The console hangs coats until two names want one peg, and says whose it was. The player chooses the pegs (50, 100, 200, 365) and one run or nonstop, and guesses.
+- Names are two syllables from two lists of sixteen, so 256 of them, all different; the hash is djb2, the usual simple one for words.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".
