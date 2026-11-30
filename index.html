@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-algorithms.retroverse.studio/assets/art/hero.jpg">
 <meta property="og:url" content="https://hands-on-algorithms.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, shuffling a deck, and seven more to come. The console does every sum.">
+<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, moving a tower, shuffling a deck, and six more to come. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Crect x='4' y='20' width='5' height='8' fill='%238ad88a'/%3E%3Crect x='11' y='14' width='5' height='14' fill='%238ad88a'/%3E%3Crect x='18' y='8' width='5' height='20' fill='%238ad88a'/%3E%3Crect x='25' y='3' width='4' height='25' fill='%23f0a040'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, as Hands-on AI Lab's
@@ -150,7 +150,7 @@ footer p { max-width: 48rem; }
   <p>Hands-on Algorithms Lab is a set of rooms for the Atari 2600, each an everyday problem and the algorithm that solves it: putting a shelf in order, shuffling a deck fairly, finding a word in a dictionary, packing a bag, choosing a queue. Hands-on as a museum exhibit is: push the stick and watch what happens. Each room is cut down to one idea, shows it working, and has a moment where the obvious answer turns out wrong. Take the idea away and use it on a real problem.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>3 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>4 rooms so far</small></a>
     <a class="btn" href="downloads/hands-on-algorithms-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Three are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Four are built, of ten on the menu. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -232,13 +232,14 @@ footer p { max-width: 48rem; }
       <h3>Squeeze the picture</h3>
       <p><b>Making a file smaller, on the console's own picture.</b> Draw, and watch the size: a plain picture shrinks to a fraction, and noise comes out bigger than the picture it encodes.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 9</span><span class="b-no">9</span>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 9</span><span class="b-no">9</span>
         <span class="b-title" style="font-size:10.7cqw">Tower Of Discs</span><span class="b-tag">One more disc, twice the work</span><span class="b-rules"></span>
-        <span class="b-window">Not built yet</span></span>
-      <div class="no">09 &middot; Not built yet</div>
+        <img src="assets/tower-moving.png" alt="Three poles with discs part way across, move 40 of 127"></span>
+      <div class="no">09 &middot; Playable</div>
       <h3>Tower of discs</h3>
-      <p><b>Moving a stack one disc at a time, never big on small.</b> Each disc more doubles the moves: twenty discs at a move a second take about twelve days.</p>
+      <div class="where">Recursion</div>
+      <p><b>The Towers of Hanoi, solved by the console by recursion:</b> to move a tower, move the tower above the bottom disc out of the way, move the bottom disc, then move that tower back on top. Up to fifteen discs. Flat out, ten take 10 seconds and eleven take 20. At a move a second, twenty would take twelve days.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 10</span><span class="b-no">10</span>

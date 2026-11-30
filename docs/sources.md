@@ -19,6 +19,9 @@ Where each claim in this folder comes from, and how it was read.
 | Higher or lower: the cartridge's book, pointer, count, range, page, pointer's page, log and dice are the model's on about 4,500 frames, and every dot of its picture the model's whenever drawn. Fire alone, on the cartridge: 100 pages 7 guesses at most, 1,000 10, a million 20, two million 21, four million 22, in 3 or 4 games each | `tests/test_bs.py` in the kit's 6507, 2026-11-30 |
 | Higher or lower's units: building half a line 40.5 ticks, a piece of the bar 16.7, the controls with a guess 16.0, a try at a page 3.2 | `make run`, a game of 21 guesses, 2026-11-30 |
 | Higher or lower on screen: help page, guessing with the pointer moved, found | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
+| Tower of discs: the cartridge's discs on every peg, count, state, size and speed are the model's on about 6,600 frames, and every dot of its picture the model's whenever drawn. One a second: 10 moves in 600 frames. Flat out: 10 discs 586 frames, 11 discs 1,171 | `tests/test_tw.py` in the kit's 6507, 2026-11-30 |
+| Tower of discs' units: a move 46.5 ticks, half a line 44.0, a pole 19.2, a disc 14.3 | `make run`, 2026-11-30 |
+| Tower of discs on screen: help page, a tower of 7 ready, moving, done | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
 | The browser player in `play/` runs the ROM and shows the menu | `kit/tools/check_page.py` in headless Chrome, 2026-11-30 |
 
 ## 2. Remembered, to be checked by each room's model
@@ -30,7 +33,7 @@ These are the "wait, what?" moments in `ideas.md`. They are standard results, wr
 | Binary search finds one of a million in at most 20 guesses (2^20 = 1,048,576) | **Confirmed** by `sims/bs_model.py`, 2026-11-30: halving's most is 7 for 100 pages, 10 for 1,000, 20 for a million, 21 for two million, 22 for four million; every page of the two small books played. Over 2,000 games of a million pages, halving averages 19.0, a slot picked at random each time 24.3 |
 | Optimal stopping: look at the first n/e (about 37%), then take the next better; it gets the very best about 37% of the time, near enough whatever n is | The room's model, by counting every order for small n and sampling for large |
 | With 365 pegs the chance of a shared peg passes a half at 23 coats (the birthday problem) | The room's model, exactly |
-| The Towers of Hanoi take 2^n − 1 moves: 1,048,575 for 20 discs, about 12 days at a move a second | Arithmetic |
+| The Towers of Hanoi take 2^n − 1 moves: 1,048,575 for 20 discs, about 12 days at a move a second | **Confirmed** by `sims/tw_model.py`, 2026-11-30: every tower of 1 to 15 moved by the room's recursion in exactly 2^n − 1 moves; 20 discs 12 days, 64 discs 585 billion years at a move a second |
 | The obvious shuffle of 3 cards (swap each with any of the 3) has 27 equally likely runs for 6 orders, so it cannot be fair; Fisher-Yates has 6 for 6 | **Confirmed** by `sims/fs_model.py` listing every run, 2026-11-30: the obvious way gives ABC 4, ACB 5, BAC 5, BCA 5, CAB 4, CBA 4 of 27; Fisher-Yates 1 of 6 each |
 | Sorting race's 16-bit xorshift is too even for 10,000 shuffles: across 60 runs Fisher-Yates's counts spread 192 about a fair share where chance gives 1,389, because a run takes more rolls than its 65,535 seeds. With a Weyl sequence added, 1,515 | `sims/fs_model.py`, 2026-11-30. Measured in the model, not on the cartridge |
 | Queue waits grow out of proportion as the tills get busier, and one shared line beats a line per till | The room's model, by simulation with the same arrivals for both |

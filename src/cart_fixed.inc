@@ -90,3 +90,112 @@ PicOr   sta t0
         lda curslice
         sta $3F
         rts
+
+; PicSpan: dots X to Y (X <= Y) of picture row A: lit if carry is set, put out
+; if clear. About 60 cycles, and 45 for each column of bytes it touches.
+; Uses g1, g2, gy, wp, mb and the low bytes of pSL, pSH, pDL and pDH.
+        SUBROUTINE
+PicSpan ror pDH                 ; bit 7: light
+        eor #$FF
+        sec
+        adc #79
+        sta gy                  ; the row as the kernel counts
+        tya
+        and #7
+        sta mb                  ; the last dot's place in its byte
+        tya
+        lsr
+        lsr
+        lsr
+        sta pSH                 ; the last column of bytes
+        txa
+        and #7
+        tay
+        lda SpanL,y
+        sta pDL                 ; the first byte's dots
+        txa
+        lsr
+        lsr
+        lsr
+        sta pSL                 ; the first column of bytes, and then the one being done
+        lda #RAM_PIC
+        sta $3E
+.col    ldx pSL
+        cpx pSH
+        bne .mid
+        ldy mb                  ; the last byte: only its dots up to the last
+        lda pDL
+        and SpanR,y
+        sta pDL
+.mid    lda ColWLo,x
+        sta wp
+        sta g1
+        lda ColWHi,x
+        sta wp+1
+        and #$FB
+        sta g2                  ; (g1): the read port
+        ldy gy
+        lda pDL
+        bit pDH
+        bpl .out
+        ora (g1),y
+        bmi .put
+        bpl .put
+.out    eor #$FF
+        and (g1),y
+.put    sta (wp),y
+        lda #$FF
+        sta pDL
+        inc pSL
+        lda pSH
+        cmp pSL
+        bcs .col
+        lda curslice
+        sta $3F
+        rts
+
+SpanL   .byte $FF, $7F, $3F, $1F, $0F, $07, $03, $01
+SpanR   .byte $80, $C0, $E0, $F0, $F8, $FC, $FE, $FF
+
+; PicVert: light dot column X from picture row A down to row Y. 22 cycles a row.
+; Uses g1, g2, gy, wp, mb and t0.
+        SUBROUTINE
+PicVert sta mb                  ; the top row
+        sty t0                  ; the bottom row
+        txa
+        and #7
+        tay
+        lda BitMask,y
+        sta gy
+        txa
+        lsr
+        lsr
+        lsr
+        tax
+        lda ColWLo,x
+        sta wp
+        sta g1
+        lda ColWHi,x
+        sta wp+1
+        and #$FB
+        sta g2
+        lda #79                 ; from the bottom row up: indexes 79 - bottom to 79 - top
+        sec
+        sbc mb
+        sta mb
+        lda #79
+        sec
+        sbc t0
+        tay
+        lda #RAM_PIC
+        sta $3E
+.r      lda (g1),y
+        ora gy
+        sta (wp),y
+        cpy mb
+        beq .done
+        iny
+        bne .r
+.done   lda curslice
+        sta $3F
+        rts

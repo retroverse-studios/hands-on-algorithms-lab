@@ -79,6 +79,13 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - The console picks a page; the player guesses with a pointer on the pages still possible, sixteen slots, and fire. The pointer goes back to the middle after each guess, so fire alone is binary search, and a player who moves it can see what that costs.
 - Five books: 100, 1,000, a million, two million, four million pages. The knob line gives halving's most guesses for each: 7, 10, 20, 21, 22.
 
+## 16. Tower of discs next, and how it is played
+
+**Status:** Tower of discs taken as the fourth room, 2026-11-30. Michael: "Please push to github abd keep adding rooms". How it plays is proposed, not yet seen by him; `docs/rooms/tower-of-discs.md` has all of it.
+
+- The console solves it, by recursion kept as its own list of jobs; the player chooses the discs (1 to 15) and the speed (1, 10, 60 a second, flat out). No moving discs by hand: in Michael's words the labs are "to showcase with some light interactions".
+- The line under the board gives the time at one move a second, so one disc more is seen to double it.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

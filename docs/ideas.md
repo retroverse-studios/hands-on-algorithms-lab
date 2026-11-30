@@ -1,6 +1,6 @@
 # Room ideas
 
-**Status, 2026-11-30:** ten rooms are on the menu. Sorting race, Higher or lower and Fair shuffle are built (`rooms/sorting-race.md`, `rooms/higher-or-lower.md`, `rooms/fair-shuffle.md`); the other seven are not. Each menu entry opens a page saying what its room will be. Apart from those three, nothing below has been modelled yet: the numbers are what the models must confirm first.
+**Status, 2026-11-30:** ten rooms are on the menu. Sorting race, Higher or lower, Tower of discs and Fair shuffle are built (`rooms/`); the other six are not. Each menu entry opens a page saying what its room will be. Apart from those four, nothing below has been modelled yet: the numbers are what the models must confirm first.
 
 Every room is an everyday problem and the algorithm that solves it. The house rules (`01-plan.md`) apply: one idea, playable in 90 seconds, a named "wait, what?" moment.
 

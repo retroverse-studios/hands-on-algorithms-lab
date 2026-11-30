@@ -6,14 +6,15 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
 
-**Status, 2026-11-30:** a menu of ten rooms, three built.
+**Status, 2026-11-30:** a menu of ten rooms, four built.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
 
 - **Higher or lower**: the console picks a page of a book, you guess and it says higher or lower. Press fire and nothing else and that is halving: any page of a million in 20 guesses at most, and a book twice the size takes one more. It passes its test, and has been seen in one emulator.
+- **Tower of discs**: the Towers of Hanoi, solved by the console by recursion, up to 15 discs. Flat out, 10 discs take 10 seconds and 11 take 20: one disc more doubles it. It passes its test, and has been seen in one emulator.
 - **Fair shuffle**: three cards shuffled ten thousand times two ways. The obvious way (swap each card with any card) has 27 runs of the dice for 6 orders, and its bars end a quarter apart; Fisher-Yates's sit level. A run takes 36 seconds, with a riffle of noise and the word SHUFFLING to show it is working. It passes its test, and has been seen in one emulator.
 
-The other seven open a page saying what the room will be. `docs/ideas.md` has the list.
+The other six open a page saying what the room will be. `docs/ideas.md` has the list.
 
 ## Build and check
 
@@ -34,7 +35,7 @@ To play in a browser: `make release`, then `python3 -m http.server` in this fold
 |---|---|
 | `src/` | The cartridge: `main.asm`, the room table, and the rooms in `src/rooms/` |
 | `tools/rooms.py` | The rooms' names and pages, written into the menu and help pages |
-| `tools/make_sr.py`, `make_bs.py`, `make_fs.py` | Each built room's text and tables, written into the ROM from its model |
+| `tools/make_sr.py`, `make_bs.py`, `make_tw.py`, `make_fs.py` | Each built room's text and tables, written into the ROM from its model |
 | `play/`, `downloads/` | The browser player (Stellerator, by Christian Speckner: `play/LICENSE-stellerator.md`), and the ROM it plays |
 | `index.html`, `assets/`, `art/` | The landing page; the cartridge's screenshots and the painting; how the painting was made |
 | `tests/` | Tests that drive the cartridge with the joystick in the kit's 6507 |

@@ -6,4 +6,5 @@ The Python model of each room, in whole numbers the 6507 can match: the answer k
 |---|---|
 | `sr_model.py` | Sorting race. The dice, the three kinds of shelf, the three sorts a comparison at a time, and the room's controls and clock. Run it for each sort's average comparisons on each kind of shelf, and the checks. `tools/make_sr.py` writes its text and tables into the ROM |
 | `bs_model.py` | Higher or lower. The page, the pointer, halving's most guesses for each book, every page of the small books, and halving against guessing anywhere. `tools/make_bs.py` writes its text and tables into the ROM |
+| `tw_model.py` | Tower of discs. The list of jobs, every tower from 1 to 15 moved, and the time at one move a second. `tools/make_tw.py` writes its text and tables into the ROM |
 | `fs_model.py` | Fair shuffle. Every run of the dice for both ways, the room's dice and why they are not Sorting race's alone, and many runs of 10,000. `tools/make_fs.py` writes its text and tables into the ROM |
