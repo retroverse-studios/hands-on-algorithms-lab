@@ -23,7 +23,7 @@ In this folder:
 - `kit/` is a copy of the lab kit, at kit f2d37a9. **Do not edit it here.**
 - `docs/00-original-concept.md` is Michael's words; `docs/ideas.md` the rooms; `docs/01-plan.md` the plan; `docs/decisions.md` what is settled; `docs/sources.md` where claims come from.
 - The browser player is in `play/` and runs (`make release`, then `kit/tools/check_page.py`). Screenshots in `assets/`.
-- No git history yet, no GitHub repository, no landing page.
+- On GitHub, public, as `retroverse-studios/hands-on-algorithms-lab`. The landing page is `index.html`, after Hands-on AI Lab's, for `hands-on-algorithms.retroverse.studio` (`CNAME`); its painting and how it was made are in `art/README.md`. When a room is built, its box on the shelf in `index.html` goes from "Not built yet" to a screenshot.
 
 ## Read, in this order
 
@@ -58,4 +58,4 @@ Every room in the other two labs went through the same steps, and every bug foun
 
 1. Michael plays Sorting race and Fair shuffle and says what to change (decisions 12 and 13 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
 2. The next room, smallest first: Higher or lower, then Tower of discs and Cloakroom.
-3. A git repository, and on Michael's word a GitHub one and a landing page, like the security lab's.
+3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.

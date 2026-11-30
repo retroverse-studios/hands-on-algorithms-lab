@@ -14,6 +14,10 @@ So: sorting and the like are here; the travelling salesman stays in Hands-on AI 
 
 **Status:** Accepted, 2026-11-30, in the folder's name Michael used: `hands-on-algorithms-lab`. The menu's title is HANDS-ON ALGORITHMS LAB.
 
+Asked again the same day, before the GitHub repository was made: "should we pick a cooler/better name first or is hands-on-algorithms good title". The advice was to keep it, for a series of three, and put the swagger in a tagline; Michael: "agree the tag line will suffice". The tagline is "Every problem has a trick. On a machine from 1977."
+
+He also asked whether "hands-on" misleads, since the rooms are a showcase with light interaction, meant to be taken away and used on real problems: "is hands on miss leading". The answer given: hands-on as a museum exhibit is, push the stick and watch what happens, and the landing page says so. Whether to rename `ai-on-the-2600` (the folder; its repository is already `hands-on-ai-lab`) is his, and open.
+
 ## 3. Algorithms for everyday life, not a course
 
 **Status:** Accepted in spirit, 2026-11-29: "now iport CS algorithms or something (somethign cooler that CS Algorights) Algorithsm for LIfe or something". Each room is an everyday problem first and its algorithm second. Nothing is named after the book *Algorithms to Live By*, whose ground this shares.
@@ -61,6 +65,12 @@ Fair shuffle is the smallest, if a quick second room is wanted.
 - The bars' scale is fixed, so a fair share ends at the dotted line. Scaling them to the shuffles so far is the obvious next change, if the gap should show sooner.
 - **Slow is fine, as long as it shows it is working.** Michael, 2026-11-30: "I am okay with slow, but is there some visualy indication that something is happening?" So the status line says SHUFFLING (or PAUSED, FINISHED, FIRE: GO), and a short riffle of noise plays at each redraw of the numbers.
 - **Its dice add a Weyl sequence to Sorting race's xorshift.** The xorshift alone repeats within one run of 10,000 and made the counts far too even (`docs/sources.md`). Sorting race keeps the plain xorshift: it rolls a few dozen times a shelf.
+
+## 14. A public GitHub repository, and a landing page
+
+**Status:** Accepted, 2026-11-30. Michael: "Plubic", then "go". The repository is `retroverse-studios/hands-on-algorithms-lab`. The address is to be `hands-on-algorithms.retroverse.studio` ("we will go with <name>.retroverse.studio"), on GitHub Pages; its DNS record is for whoever keeps retroverse.studio's.
+
+The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 box, the real screens under it, the player, the rooms as boxes on a shelf. Michael: "Perhaps copy the ai-on-the-2600 Clasic over the top artworks etc."
 
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 

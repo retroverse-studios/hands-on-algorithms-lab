@@ -4,6 +4,8 @@ A cartridge for the Atari 2600 of everyday problems and the algorithms that solv
 
 It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retroverse.studio/) and Hands-on Security Lab, and is built on the same framework, the lab kit. No processor in the cartridge: the console's 6507 does every sum.
 
+**Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
+
 **Status, 2026-11-30:** a menu of ten rooms, two built.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
@@ -33,7 +35,7 @@ To play in a browser: `make release`, then `python3 -m http.server` in this fold
 | `tools/rooms.py` | The rooms' names and pages, written into the menu and help pages |
 | `tools/make_sr.py`, `tools/make_fs.py` | Each built room's text and tables, written into the ROM from its model |
 | `play/`, `downloads/` | The browser player (Stellerator, by Christian Speckner: `play/LICENSE-stellerator.md`), and the ROM it plays |
-| `assets/` | Screenshots of the cartridge |
+| `index.html`, `assets/`, `art/` | The landing page; the cartridge's screenshots and the painting; how the painting was made |
 | `tests/` | Tests that drive the cartridge with the joystick in the kit's 6507 |
 | `sims/` | Each room's Python model, the answer key its test checks against |
 | `docs/` | The concept, the ideas, the plan, decisions, sources, and a spec per room |
