@@ -108,6 +108,14 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - The console applies the rule; the player chooses the flats (12, 24, 48) and how many to look at first (0% to 75%), and holds fire to run it nonstop and watch the count of "took the best" settle near 37%.
 - The flats are bars, in the order they come; the line over the first part marks the ones looked at.
 
+## 20. Pack the bag, as the seventh room
+
+**Status:** Built 2026-11-30, under decision 19 (Michael: "build all five withough stopping"). How it plays is proposed, not yet seen by him; `docs/rooms/pack-the-bag.md` has all of it.
+
+- Eight things, so 256 bags to try; a bag of 10, 15 or 20 kg. Greedy packs first, slowly enough to watch, then every bag is tried.
+- The first things are chosen, by a search with the model, so that greedy loses at every bag and the best bag leaves out the best buy. Fire deals new things, and a tally keeps how often greedy lost.
+- Kilos and worth each get a line of numbers under the things: one line of "kilos/worth" ran together.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".
