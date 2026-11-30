@@ -9,4 +9,5 @@ The Python model of each room, in whole numbers the 6507 can match: the answer k
 | `tw_model.py` | Tower of discs. The list of jobs, every tower from 1 to 15 moved, and the time at one move a second. `tools/make_tw.py` writes its text and tables into the ROM |
 | `fs_model.py` | Fair shuffle. Every run of the dice for both ways, the room's dice and why they are not Sorting race's alone, and many runs of 10,000. `tools/make_fs.py` writes its text and tables into the ROM |
 | `cr_model.py` | Cloakroom. The names, the hash, many runs at each number of pegs against pegs at random. `tools/make_cr.py` writes its text and tables into the ROM |
+| `st_model.py` | When to stop. The order of the flats, the rule, and 4,000 runs for every number of flats and every look. `tools/make_st.py` writes its text and tables into the ROM |
 | `set_model.py` | Settings. Lines or flicker, and the page with its mark |

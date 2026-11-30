@@ -101,6 +101,13 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - The console hangs coats until two names want one peg, and says whose it was. The player chooses the pegs (50, 100, 200, 365) and one run or nonstop, and guesses.
 - Names are two syllables from two lists of sixteen, so 256 of them, all different; the hash is djb2, the usual simple one for words.
 
+## 19. When to stop, and the rest without stopping
+
+**Status:** When to stop built as the sixth room, 2026-11-30. Michael: "PLease commit, push and then build all five withough stopping". So the last five rooms are built one after another, each pushed when its tests pass, and Michael looks at them together. How When to stop plays is proposed, not yet seen by him; `docs/rooms/when-to-stop.md` has all of it.
+
+- The console applies the rule; the player chooses the flats (12, 24, 48) and how many to look at first (0% to 75%), and holds fire to run it nonstop and watch the count of "took the best" settle near 37%.
+- The flats are bars, in the order they come; the line over the first part marks the ones looked at.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

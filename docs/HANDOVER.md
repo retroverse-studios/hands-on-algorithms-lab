@@ -11,7 +11,7 @@ Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
 | `hands-on-ai-lab` (was `ai-on-the-2600`) | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
 | `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
-| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, five built: Sorting race, Higher or lower, Cloakroom, Tower of discs and Fair shuffle; and Settings |
+| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, six built: Sorting race, Higher or lower, When to stop, Cloakroom, Tower of discs and Fair shuffle; and Settings |
 
 In this folder:
 
@@ -20,6 +20,7 @@ In this folder:
 - **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`, which also gives the menu its room number.
 - **Higher or lower** is built: `src/rooms/bs.inc`, `sims/bs_model.py`, `tests/test_bs.py`, `docs/rooms/higher-or-lower.md`.
 - **Tower of discs** is built: `src/rooms/tw.inc`, `sims/tw_model.py`, `tests/test_tw.py`, `docs/rooms/tower-of-discs.md`, and `PicSpan` and `PicVert` in `src/cart_fixed.inc`. Still, a later room draws with `PicSpan`, `PicVert`, `PicOr` and the kit's routines before it adds its own to the fixed slice.
+- **When to stop** is built: `src/rooms/st.inc`, `sims/st_model.py`, `tests/test_st.py`, `docs/rooms/when-to-stop.md`. Its bars are drawn with Sorting race's `SortBar`; it added nothing to the fixed slice. Its variables are 84 of the 85 bytes a room has.
 - **Cloakroom** is built: `src/rooms/cr.inc`, `sims/cr_model.py`, `tests/test_cr.py`, `docs/rooms/cloakroom.md`, and `PicGet` in `src/cart_fixed.inc`, which reads a byte of the picture back. **The fixed slice has 183 bytes free.**
 - **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
 - **Settings** is the menu's last entry: lines or flicker (`src/rooms/set.inc`, `sims/set_model.py`, `tests/test_set.py`, `docs/rooms/settings.md`, decision 17). The cartridge has both of the kit's kernels (`KIT_DISPLAY_SWITCH`), leaves out the kit's multiply and shaded squares (`KIT_NO_MULTIPLY`, `KIT_NO_CELLS`), and keeps its table of rooms in the menu's slice (`ROOMTAB_SLICE`). Slice 1, once the multiply's tables, is Settings'.
@@ -61,5 +62,5 @@ Every room in the other two labs went through the same steps, and every bug foun
 ## Next tasks, suggested
 
 1. Michael plays the three rooms and says what to change (decisions 12, 13, 15 and 16 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
-2. The next room, smallest first: Pack the bag, When to stop, One queue or many, Squeeze the picture, Shortest way home.
+2. The next room, smallest first: Pack the bag, One queue or many, Squeeze the picture, Shortest way home.
 3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.
