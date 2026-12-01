@@ -8,16 +8,17 @@ Four folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 
 | Folder | What |
 |---|---|
-| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
+| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu or map, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md`. On GitHub as `retroverse-studios/atari-lab-kit` |
 | `hands-on-ai-lab` (was `ai-on-the-2600`) | Hands-on AI Lab: thirteen rooms, live at hands-on-ai.retroverse.studio. On GitHub as `retroverse-studios/hands-on-ai-lab` |
 | `hands-on-security-lab` | Hands-on Security Lab: five rooms, at hands-on-security.retroverse.studio |
-| `hands-on-algorithms-lab` | **This one.** A menu of ten rooms, all built: Sorting race, Higher or lower, Pack the bag, When to stop, One queue or many, Cloakroom, Shortest way home, Squeeze the picture, Tower of discs and Fair shuffle; and Settings |
+| `hands-on-algorithms-lab` | **This one.** Ten rooms, all built, on a map of four regions: Sorting race, Higher or lower, Pack the bag, When to stop, One queue or many, Cloakroom, Shortest way home, Squeeze the picture, Tower of discs and Fair shuffle |
 
 In this folder:
 
 - `make` builds `build/hands-on-algorithms-lab.bin`, 128K, cartridge type 3E. `make test` passes in about 4 minutes, most of it the rooms' tests.
-- `tools/rooms.py` is the list of rooms: the menu's names and each room's page. The Makefile writes `cart_menu.inc` and `help.inc` from it into `build/gen/`, and `tests/test_scaffold.py` reads it, so the words are in one place.
-- **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`, which also gives the menu its room number.
+- **The map** is room 0, where the cartridge opens (decision 24, `docs/rooms/the-map.md`). Its code and model are the kit's (`KIT_MAP`, `kit/KIT.md`, "Opening on a map"); this cartridge's own part is `sims/map_spec.py`, the picture, the four regions and the station, signpost and aerial. The Makefile writes the map's tables and picture from it. `tests/test_map.py` walks it beside the kit's model with the kit's `maptest.py`. Every room's test comes in by the station's list (`enter` in `sims/map_spec.py`). The aerial holds lines or flicker; the cartridge has both of the kit's kernels (`KIT_DISPLAY_SWITCH`), leaves out the kit's multiply and shaded squares (`KIT_NO_MULTIPLY`, `KIT_NO_CELLS`), and keeps its table of rooms beside the map's picture in slice 1 (`ROOMTAB_SLICE`). **The fixed slice has 121 bytes free**, slice 0 (the map) 159, slice 3 is empty.
+- `tools/rooms.py` is the list of rooms: each room's name and help page, and its number, its place there from 1. The Makefile writes `help.inc` from it into `build/gen/`, and the map and the tests read it, so the words are in one place.
+- **Sorting race** is built: `src/rooms/sr.inc`, `sims/sr_model.py`, `tests/test_sr.py`, `docs/rooms/sorting-race.md`, and `SortBar` in `src/cart_fixed.inc`. Its help page is in `BUILT` in `tools/rooms.py`.
 - **Higher or lower** is built: `src/rooms/bs.inc`, `sims/bs_model.py`, `tests/test_bs.py`, `docs/rooms/higher-or-lower.md`.
 - **Tower of discs** is built: `src/rooms/tw.inc`, `sims/tw_model.py`, `tests/test_tw.py`, `docs/rooms/tower-of-discs.md`, and `PicSpan` and `PicVert` in `src/cart_fixed.inc`. Still, a later room draws with `PicSpan`, `PicVert`, `PicOr` and the kit's routines before it adds its own to the fixed slice.
 - **Pack the bag** is built: `src/rooms/pb.inc`, `sims/pb_model.py`, `tests/test_pb.py`, `docs/rooms/pack-the-bag.md`, in slice 10. It added nothing to the fixed slice. It multiplies small numbers by shift and add in its own slice, as the kit's multiply is left out.
@@ -25,14 +26,12 @@ In this folder:
 - **One queue or many** is built: `src/rooms/qu.inc`, `sims/qu_model.py`, `tests/test_qu.py`, `docs/rooms/one-queue-or-many.md`, in slice 12. Its variables take all 85 bytes a room has, to $F3; `ZPEND` in `src/main.asm` now names them for the tests' stack check. Nothing added to the fixed slice. Its text unit borrows the kit's multiply pointers (`pSL` to `pDH`) as scratch, safe because it does not draw.
 - **Shortest way home** is built: `src/rooms/sw.inc`, `sims/sw_model.py`, `tests/test_sw.py`, `docs/rooms/shortest-way-home.md`, in slice 13. Its variables take all 85 bytes a room has, and start `WH` (`HM` and `SW` names are the TIA's and RIOT's). Nothing added to the fixed slice. Its first town is built when the player enters, so its test finds the seed by trying every frame count.
 - **When to stop** is built: `src/rooms/st.inc`, `sims/st_model.py`, `tests/test_st.py`, `docs/rooms/when-to-stop.md`. Its bars are drawn with Sorting race's `SortBar`; it added nothing to the fixed slice. Its variables are 84 of the 85 bytes a room has.
-- **Cloakroom** is built: `src/rooms/cr.inc`, `sims/cr_model.py`, `tests/test_cr.py`, `docs/rooms/cloakroom.md`, and `PicGet` in `src/cart_fixed.inc`, which reads a byte of the picture back. **The fixed slice has 183 bytes free.**
+- **Cloakroom** is built: `src/rooms/cr.inc`, `sims/cr_model.py`, `tests/test_cr.py`, `docs/rooms/cloakroom.md`, and `PicGet` in `src/cart_fixed.inc`, which reads a byte of the picture back.
 - **Fair shuffle** is built: `src/rooms/fs.inc`, `sims/fs_model.py`, `tests/test_fs.py`, `docs/rooms/fair-shuffle.md`, and `PicOr` in `src/cart_fixed.inc`. Its dice are not Sorting race's alone: read "The dice" in its spec before reusing either for a room that rolls tens of thousands of times.
-- **Settings** is the menu's last entry: lines or flicker (`src/rooms/set.inc`, `sims/set_model.py`, `tests/test_set.py`, `docs/rooms/settings.md`, decision 17). The cartridge has both of the kit's kernels (`KIT_DISPLAY_SWITCH`), leaves out the kit's multiply and shaded squares (`KIT_NO_MULTIPLY`, `KIT_NO_CELLS`), and keeps its table of rooms in the menu's slice (`ROOMTAB_SLICE`). Slice 1, once the multiply's tables, is Settings'.
-- `src/rooms/soon.inc` is the room every other entry opens for now. It shows the page for the entry it came from. It finds out which by reading the first byte of the rooms' variables, which is where the menu keeps its choice (`msel`) and is not cleared between rooms. If that ever changes in the kit, every entry will show the first page, and the test will say so.
-- `kit/` is a copy of the lab kit, at kit 1e6e188. **Do not edit it here.**
+- `kit/` is a copy of the lab kit, at kit b124819: the map (`KIT_MAP`), and `check_page.py` finding the picture beside a side panel. **Do not edit it here.**
 - `docs/00-original-concept.md` is Michael's words; `docs/ideas.md` the rooms; `docs/01-plan.md` the plan; `docs/decisions.md` what is settled; `docs/sources.md` where claims come from.
-- The browser player is in `play/` and runs (`make release`, then `kit/tools/check_page.py`). Screenshots in `assets/`.
-- On GitHub, public, as `retroverse-studios/hands-on-algorithms-lab`. The landing page is `index.html`, after Hands-on AI Lab's, for `hands-on-algorithms.retroverse.studio` (`CNAME`); its painting and how it was made are in `art/README.md`. When a room is built, its box on the shelf in `index.html` goes from "Not built yet" to a screenshot.
+- The browser player is in `play/`, with its controls in a panel beside the picture as Hands-on AI Lab's and Wake Diver's have them, and runs (`make release`, then `kit/tools/check_page.py`). Screenshots in `assets/`.
+- On GitHub, public, as `retroverse-studios/hands-on-algorithms-lab`. The landing page is `index.html`, after Hands-on AI Lab's, with the player in the page itself and its controls beside it, as Wake Diver's has it (the same code as `play/index.html`: change both), for `hands-on-algorithms.retroverse.studio` (`CNAME`); its painting and how it was made are in `art/README.md`. When a room is built, its box on the shelf in `index.html` goes from "Not built yet" to a screenshot, and its tag names its region on the map.
 
 ## Read, in this order
 
@@ -50,13 +49,13 @@ Every room in the other two labs went through the same steps, and every bug foun
 3. **A test that drives the room with the joystick** in the kit's 6507 and compares its variables and picture with the model's, exactly, plus every frame 262 lines.
 4. **A look at the screen** in a second emulator, because the 6507 model draws nothing.
 5. **The room's spec** in `docs/rooms/`, with what was measured.
-6. **Wire it in**: a slice and room number in `src/main.asm` and `src/cart_rooms.inc`, its entry in `MenuRoom` (in `tools/rooms.py`, which now writes `ROOM_SOON` for every entry), and its page turned into a help page saying how to play.
+6. **Wire it in**: its name and help page in `tools/rooms.py`, a slice and its room number (its place in `tools/rooms.py`, from 1) in `src/main.asm` and `src/cart_rooms.inc`, and a hut in a region of `sims/map_spec.py`, with Michael choosing the region. A region holds seven at most.
 
 ## Things to know
 
 - **The kit is shared**, and other sessions work on the other labs at the same time. A change to the kit is made in `../atari-lab-kit`: look at its `git status` first, change one thing, `make test` there, commit, add a line to its `CHANGES.md`, then copy it in here with `python3 ../atari-lab-kit/tools/vendor.py .`. `make test` here fails if `kit/` was edited in place.
 - **A room has 86 bytes of memory**, `ROOMZP` to `$F3`, and a 2K slice; more slices and cartridge RAM by the patterns in the AI lab (Tiny GPT uses seven slices). The low bytes of `pSL`, `pSH`, `pDL`, `pDH` are scratch; **never their high bytes**, which the kit sets once and the multiply needs. Breaking that once in the AI lab broke every room that multiplies, after a visit.
-- **The help slice has 278 bytes free**, and a page is 175. A built room's help page takes its Soon page's place, so the ten fit; an eleventh room needs its text somewhere else.
+- **The help slice has 278 bytes free**, and a page is 175: an eleventh room's page fits, a twelfth needs its text somewhere else.
 - **A room with a kernel of its own cannot show a help page in the same room**: the kit's picture is not drawn. The security lab's Defence in Depth is two rooms for that reason.
 - **Michael's rules for these cartridges**: no ARM or other processor in the cartridge; any bank switching is fine; paddles, SaveKey and AtariVox are welcome. He owns an UnoCart, a PlusCart and a Harmony.
 - **Record as you go**: `docs/decisions.md` for what Michael decides, in his words; `docs/sources.md` for where each claim comes from and whether it was measured, read or remembered.
@@ -65,6 +64,6 @@ Every room in the other two labs went through the same steps, and every bug foun
 
 ## Next tasks, suggested
 
-1. Michael plays the three rooms and says what to change (decisions 12, 13, 15 and 16 are how they play now). Sorting race has no sound yet; Fair shuffle has a riffle. Fair shuffle's fixed bar scale is the other open question.
-2. All ten rooms are built. Next: Michael plays them, in Stella and on a console, and says what to change.
+1. Michael plays the rooms and the map, in Stella and on a console, with the play testers' notes, and says what to change. The map's picture is a first try.
+2. More rooms, each joining a region of the map.
 3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.

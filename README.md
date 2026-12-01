@@ -6,7 +6,9 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
 
-**Status, 2026-11-30:** a menu of ten rooms, all built.
+**Status, 2026-12-01:** ten rooms, all built, on a map of four regions.
+
+The cartridge opens on a map: a town, a market, mountains and a lake, each holding the rooms of one theme. Walk to a region and press fire for its rooms. Huts fill in for the rooms you have visited. The station lists every room A to Z, the signpost takes you to a room you have not seen, and the aerial chooses how the picture is drawn: lines, at power on, draw every dot on every frame and look right on any screen; flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor.
 
 - **Sorting race**: bubble, insertion and quick sort race on the same shelf of fifteen bars, one comparison each a tick. Quicksort wins on a shuffled shelf; on a nearly sorted one insertion sort finishes in about 16 and quicksort comes last, at about 90. It passes its test, and has been seen in two emulators, not on a console.
 
@@ -22,15 +24,13 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 `docs/ideas.md` has more rooms for later.
 
-**Settings**, last on the menu, chooses how the picture is drawn. Lines, at power on, draw every dot on every frame and look right on any screen. Flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor: on a 30 Hz monitor it shows only half the letters.
-
 ## Build and check
 
 Needs dasm and Python 3 with Pillow.
 
 ```
 make            # build/hands-on-algorithms-lab.bin, 128K, cartridge type 3E
-make test       # the menu, every page and every room, in a cycle-exact 6507
+make test       # the map, every page and every room, in a cycle-exact 6507
 make release    # copy the ROM to downloads/ for the browser player
 make run ARGS="--frames 300 fire@60 fire@120"    # frame by frame, with a profiler
 ```
@@ -42,7 +42,7 @@ To play in a browser: `make release`, then `python3 -m http.server` in this fold
 | Path | What |
 |---|---|
 | `src/` | The cartridge: `main.asm`, the room table, and the rooms in `src/rooms/` |
-| `tools/rooms.py` | The rooms' names and pages, written into the menu and help pages |
+| `tools/rooms.py` | The rooms' names and help pages |
 | `tools/make_*.py` | Each built room's text and tables, written into the ROM from its model |
 | `play/`, `downloads/` | The browser player (Stellerator, by Christian Speckner: `play/LICENSE-stellerator.md`), and the ROM it plays |
 | `index.html`, `assets/`, `art/` | The landing page; the cartridge's screenshots and the painting; how the painting was made |

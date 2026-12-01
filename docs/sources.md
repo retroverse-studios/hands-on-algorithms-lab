@@ -22,6 +22,9 @@ Where each claim in this folder comes from, and how it was read.
 | Tower of discs: the cartridge's discs on every peg, count, state, size and speed are the model's on about 6,600 frames, and every dot of its picture the model's whenever drawn. One a second: 10 moves in 600 frames. Flat out: 10 discs 586 frames, 11 discs 1,171 | `tests/test_tw.py` in the kit's 6507, 2026-11-30 |
 | Tower of discs' units: a move 46.5 ticks, half a line 44.0, a pole 19.2, a disc 14.3 | `make run`, 2026-11-30 |
 | Tower of discs on screen: help page, a tower of 7 ready, moving, done | Screenshots from the atari-2600 checker's emulator, two frames laid over each other, looked at by Claude, 2026-11-30. In `assets/` |
+| The map: every dot, both text lines, the cursor, the walker, the screen, the rooms visited and lines or flicker are the kit's model's after every push, through every region and list, the signpost, the aerial, every room and RESET; each room opens on its help page from the station's list; drawn 18 frames after power on | `tests/test_map.py` in the kit's cycle-exact 6507, 2026-12-01 |
+| The map's units: a row of the picture 14.0 ticks, a hut 2.8, the walker 24.0, moving it 18.7, a text step 26.4 | `make run`, 700 frames, 2026-12-01 |
+| The map on screen: at power on, standing in the town, the town's list | Screenshots from the atari-2600 checker's emulator (`--cart 3E`), lines, frames 60, 240 and 320, looked at by Claude, 2026-12-01. In `assets/` |
 | The browser player in `play/` runs the ROM and shows the menu | `kit/tools/check_page.py` in headless Chrome, 2026-11-30 |
 
 ## 2. Remembered, to be checked by each room's model

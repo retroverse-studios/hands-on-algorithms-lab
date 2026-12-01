@@ -10,7 +10,7 @@ GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc) $(GEN)/sr_tab.inc $(GEN)/fs_tab.inc $(GEN)/bs_tab.inc $(GEN)/tw_tab.inc $(GEN)/cr_tab.inc $(GEN)/st_tab.inc $(GEN)/pb_tab.inc $(GEN)/sq_tab.inc $(GEN)/qu_tab.inc $(GEN)/sw_tab.inc
-TABLES   := $(GEN)/font.inc $(GEN)/cart_menu.inc $(GEN)/sr_tab.inc $(GEN)/fs_tab.inc $(GEN)/bs_tab.inc $(GEN)/tw_tab.inc $(GEN)/cr_tab.inc $(GEN)/st_tab.inc $(GEN)/pb_tab.inc $(GEN)/sq_tab.inc $(GEN)/qu_tab.inc $(GEN)/sw_tab.inc
+TABLES   := $(GEN)/font.inc $(GEN)/help.inc $(GEN)/map_tables.inc $(GEN)/sr_tab.inc $(GEN)/fs_tab.inc $(GEN)/bs_tab.inc $(GEN)/tw_tab.inc $(GEN)/cr_tab.inc $(GEN)/st_tab.inc $(GEN)/pb_tab.inc $(GEN)/sq_tab.inc $(GEN)/qu_tab.inc $(GEN)/sw_tab.inc
 
 all: $(ROM)
 
@@ -19,10 +19,15 @@ $(GEN)/font.inc: $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) $(KIT)/tools/make_font.py $@
 
-# The menu and the help pages, from the list of rooms.
-$(GEN)/cart_menu.inc: tools/rooms.py
+# The help pages, from the list of rooms.
+$(GEN)/help.inc: tools/rooms.py
 	@mkdir -p $(GEN)
 	$(PY) tools/rooms.py $(GEN)
+
+# The map's tables and picture, from its description and the kit's model.
+$(GEN)/map_tables.inc: sims/map_spec.py tools/rooms.py $(KIT)/tools/map_model.py
+	@mkdir -p $(GEN)
+	$(PY) sims/map_spec.py $(GEN)
 
 # Sorting race's tables and text, from its model.
 $(GEN)/sr_tab.inc: tools/make_sr.py sims/sr_model.py
@@ -82,7 +87,8 @@ $(ROM): $(SRC) $(TABLES)
 # Every check. The first is that kit/ is as it was copied.
 test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
-	$(PY) tests/test_scaffold.py
+	$(PY) sims/map_spec.py
+	$(PY) tests/test_map.py
 	$(PY) sims/sr_model.py
 	$(PY) tests/test_sr.py
 	$(PY) sims/fs_model.py
@@ -91,8 +97,6 @@ test: $(ROM)
 	$(PY) tests/test_bs.py
 	$(PY) sims/tw_model.py
 	$(PY) tests/test_tw.py
-	$(PY) sims/set_model.py
-	$(PY) tests/test_set.py
 	$(PY) sims/cr_model.py
 	$(PY) tests/test_cr.py
 	$(PY) sims/st_model.py
@@ -113,7 +117,7 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each watched routine:
 #   make run ARGS="--frames 300 fire@60 fire@120"
-WATCH := MenuLine@0,SoonWork@3,SrInput@4,SrClock@4,SrDeal@4,SrStep@4,SrBar@4,SrText@4,SrNamesHalf@4,FsInput@5,FsClock@5,FsRoll@5,FsCount@5,FsOrder@5,FsBar@5,FsText@5,FsFixed@5,BsInput@6,BsPick@6,BsBuild@6,BsBarPiece@6,TwInput@7,TwMove@7,TwText@7,TwFirst@7,TwBoard@7,SetWork@1,SetMarks@1,CrHang@8,CrGridRow@8,CrSearch@8,CrText@8,StArrive@9,StDeal@9,StText@9,StLine@9,PbGreedy@10,PbTry@10,PbThingRow@10,PbBag@10,PbSortStep@10,PbBestSeg@10,PbText@10,RlInput@11,RlMake@11,RlCount@11,RlText@11,QuMinute@12,QuDraw@12,QuText@12,QuName@12,QuClock@12,SwSettle@13,SwPlace@13,SwRoute@13,SwText@13,SwTown@13,DrawStr,HelpStep
+WATCH := MPic@0,MHuts@0,MWalk@0,MMove@0,MText@0,MInput@0,SrInput@4,SrClock@4,SrDeal@4,SrStep@4,SrBar@4,SrText@4,SrNamesHalf@4,FsInput@5,FsClock@5,FsRoll@5,FsCount@5,FsOrder@5,FsBar@5,FsText@5,FsFixed@5,BsInput@6,BsPick@6,BsBuild@6,BsBarPiece@6,TwInput@7,TwMove@7,TwText@7,TwFirst@7,TwBoard@7,CrHang@8,CrGridRow@8,CrSearch@8,CrText@8,StArrive@9,StDeal@9,StText@9,StLine@9,PbGreedy@10,PbTry@10,PbThingRow@10,PbBag@10,PbSortStep@10,PbBestSeg@10,PbText@10,RlInput@11,RlMake@11,RlCount@11,RlText@11,QuMinute@12,QuDraw@12,QuText@12,QuName@12,QuClock@12,SwSettle@13,SwPlace@13,SwRoute@13,SwText@13,SwTown@13,DrawStr,HelpStep
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 

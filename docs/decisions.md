@@ -94,6 +94,8 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - To make room in the fixed slice for both kernels, the kit gained switches to leave out its multiply and shaded squares, which this cartridge does not use. Michael chose that over lines only or flicker only: "Add a kit switch". Kit commits c280a4f and 1e6e188.
 - The table of rooms moved to the menu's slice (`ROOMTAB_SLICE`), which the rooms still to come need anyway.
 
+**Update, 2026-12-01:** the choice moved to the map's aerial, and the Settings room is gone (decision 24). Lines are still the default.
+
 ## 18. Cloakroom next, and how it is played
 
 **Status:** Cloakroom taken as the fifth room, 2026-11-30. Michael: "please commit and push, then continue". How it plays is proposed, not yet seen by him; `docs/rooms/cloakroom.md` has all of it.
@@ -140,6 +142,19 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 - Every place keeps its road left, up or both, so the town is never cut in two and some roads are missing.
 - The player chooses where to go with the stick before the spread; the spread stops when that place is settled, and the way is drawn. The far corner, the start, is always last, so the help says "nearest place first" and the player can see it.
 - One trip, not the travelling salesman's tour of Hands-on AI Lab: said in the spec and on the landing page, as the help page has no room.
+
+## 24. The cartridge opens on a map of four regions
+
+**Status:** Accepted, 2026-12-01. Michael: "Have a look at hands-on-ai, we have a title screen that is a map of regsions, where each regions groups similar theme ideas. Should we do something like that for this, some sor of map or chart with regions mountions, lakes or something each iwth differ algorith, keep track of what we seen, password given at end to record etc." Asked whether the four regions were right, whether to keep a password, and whether the map should go into the kit: "1. Yes, 2. Forgotten 3. Yes".
+
+- **The map replaces the menu as room 0.** A walker crosses the land. Each region holds the rooms of one theme, and fire on a region lists its rooms on one screen.
+- **The four regions:** the town, Sorting and finding (Sorting race, Higher or lower, Cloakroom); the market, Choosing well (Pack the bag, When to stop, One queue or many); the mountains, Getting there (Shortest way home, Tower of discs); the lake, Chance and codes (Fair shuffle, Squeeze the picture). New rooms join a region, where there are gaps.
+- **Rooms visited are marked**, as a filled hut on the map and a star on the list, with a count for each region. **No password:** the marks are forgotten when the console is switched off, or when RESET is pressed on the map.
+- **The station** lists every room A to Z, for a teacher; the walker starts there. **The signpost** goes to a room not yet seen. **The aerial** holds lines or flicker, and Settings is gone (decision 17).
+- **The map is the kit's.** Hands-on AI Lab's map was moved into the kit with each lab's picture and regions given to it as a description in Python (`KIT_MAP`, `kit/KIT.md`, "Opening on a map"), and this cartridge is the first to use the kit's. Hands-on AI Lab keeps its own until it moves over.
+- The rooms are numbered by their place in `tools/rooms.py`, from 1, as the kit's map needs; Soon, the room for entries not yet built, is gone, as every room is built.
+
+`rooms/the-map.md`.
 
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 

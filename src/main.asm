@@ -1,15 +1,15 @@
-; Hands-on Algorithms Lab: a menu of rooms, each an everyday problem and the
-; algorithm that solves it. Built on the lab kit (kit/KIT.md explains every
-; part). A room not built yet is opened as Soon, which shows the help page
-; of the room that will be there.
+; Hands-on Algorithms Lab: everyday problems and the algorithms that solve
+; them, a room each, on a map of four regions. Built on the lab kit
+; (kit/KIT.md explains every part); the map is the kit's (KIT_MAP), its
+; picture and regions are sims/map_spec.py.
 
         processor 6502
 
 SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's fixed slice
-SL_MENU         = 0             ; the menu, room 0
-SL_SET          = 1             ; Settings: lines or flicker
+SL_MAP          = 0             ; the map, room 0
+SL_MENU         = SL_MAP        ; the kit starts in room 0's slice by this name
+SL_MAPPIC       = 1             ; the map's picture, and the table of rooms
 SL_DATA         = 2             ; help pages: the kit reads them from this slice
-SL_SOON         = 3
 SL_SR           = 4             ; Sorting race
 SL_FS           = 5             ; Fair shuffle
 SL_BS           = 6             ; Higher or lower
@@ -20,46 +20,41 @@ SL_PB           = 10            ; Pack the bag
 SL_SQ           = 11            ; Squeeze the picture
 SL_QU           = 12            ; One queue or many
 SL_SW           = 13            ; Shortest way home
-KIT_DISPLAY_SWITCH = 1          ; lines or flicker, the player chooses in Settings (kit/KIT.md)
-KIT_NO_MULTIPLY = 1             ; no room multiplies: no tables, and slice 1 is free
+KIT_MAP         = 1             ; the cartridge opens on a map (kit/KIT.md, "Opening on a map")
+MAP_PIC_SLICE   = SL_MAPPIC
+KIT_DISPLAY_SWITCH = 1          ; lines or flicker, the player chooses at the map's aerial
+KIT_NO_MULTIPLY = 1             ; no room multiplies: no tables
 KIT_NO_CELLS    = 1             ; no room shades squares
-ROOMTAB_SLICE   = SL_MENU       ; the table of rooms in the menu's slice, not the fixed one
+ROOMTAB_SLICE   = SL_MAPPIC     ; the table of rooms beside the map's picture, not in the fixed slice
 
         include "kit_defs.inc"
 
-NITEMS          = 11            ; entries on the menu, 1 to 36, four to a page
-ROOM_SOON       = 1             ; room numbers: the order of the tables in cart_rooms.inc
-ROOM_SR         = 2
-ROOM_FS         = 3
-ROOM_BS         = 4
-ROOM_TW         = 5
-ROOM_SET        = 6
-ROOM_CR         = 7
-ROOM_ST         = 8
-ROOM_PB         = 9
-ROOM_SQ         = 10
-ROOM_QU         = 11
-ROOM_SW         = 12
-HELP_SR         = 0             ; help page numbers: a room's place on the menu, from 0
-HELP_FS         = 9
-HELP_BS         = 1
-HELP_TW         = 8
-HELP_SET        = 10
-HELP_CR         = 5
-HELP_ST         = 3
-HELP_PB         = 2
-HELP_SQ         = 7
-HELP_QU         = 4
-HELP_SW         = 6
+ROOM_SR         = 1             ; room numbers: a room's place in tools/rooms.py, from 1,
+ROOM_BS         = 2             ; and the order of the tables in cart_rooms.inc
+ROOM_PB         = 3
+ROOM_ST         = 4
+ROOM_QU         = 5
+ROOM_CR         = 6
+ROOM_SW         = 7
+ROOM_SQ         = 8
+ROOM_TW         = 9
+ROOM_FS         = 10
+HELP_SR         = ROOM_SR - 1   ; help page numbers: the same place, from 0
+HELP_BS         = ROOM_BS - 1
+HELP_PB         = ROOM_PB - 1
+HELP_ST         = ROOM_ST - 1
+HELP_QU         = ROOM_QU - 1
+HELP_CR         = ROOM_CR - 1
+HELP_SW         = ROOM_SW - 1
+HELP_SQ         = ROOM_SQ - 1
+HELP_TW         = ROOM_TW - 1
+HELP_FS         = ROOM_FS - 1
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
 ; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
         org ROOMZP
-        include "kit_menu_zp.inc"
-MENUZP_END
-        org ROOMZP
-        include "rooms/soon_zp.inc"
-SOONZP_END
+        include "kit_map_zp.inc"
+MAPZP_END
         org ROOMZP
         include "rooms/sr_zp.inc"
 SRZP_END
@@ -72,9 +67,6 @@ BSZP_END
         org ROOMZP
         include "rooms/tw_zp.inc"
 TWZP_END
-        org ROOMZP
-        include "rooms/set_zp.inc"
-SETZP_END
         org ROOMZP
         include "rooms/cr_zp.inc"
 CRZP_END
@@ -93,8 +85,8 @@ QUZP_END
         org ROOMZP
         include "rooms/sw_zp.inc"
 SWZP_END
-        ECHO "zero page: rooms from", ROOMZP, "- menu to", MENUZP_END-1, "- Soon to", SOONZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1, "- Settings to", SETZP_END-1, "- Cloakroom to", CRZP_END-1, "- When to stop to", STZP_END-1, "- Pack the bag to", PBZP_END-1, "- Squeeze the picture to", SQZP_END-1, "- One queue or many to", QUZP_END-1, "- Shortest way home to", SWZP_END-1
-        IF MENUZP_END > $F4 || SOONZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4 || SETZP_END > $F4 || CRZP_END > $F4 || STZP_END > $F4 || PBZP_END > $F4 || SQZP_END > $F4 || QUZP_END > $F4 || SWZP_END > $F4
+        ECHO "zero page: rooms from", ROOMZP, "- map to", MAPZP_END-1, "- Sorting race to", SRZP_END-1, "- Fair shuffle to", FSZP_END-1, "- Higher or lower to", BSZP_END-1, "- Tower of discs to", TWZP_END-1, "- Cloakroom to", CRZP_END-1, "- When to stop to", STZP_END-1, "- Pack the bag to", PBZP_END-1, "- Squeeze the picture to", SQZP_END-1, "- One queue or many to", QUZP_END-1, "- Shortest way home to", SWZP_END-1
+        IF MAPZP_END > $F4 || SRZP_END > $F4 || FSZP_END > $F4 || BSZP_END > $F4 || TWZP_END > $F4 || CRZP_END > $F4 || STZP_END > $F4 || PBZP_END > $F4 || SQZP_END > $F4 || QUZP_END > $F4 || SWZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -102,26 +94,25 @@ ZPEND   = QUZP_END              ; the deepest block, for the tests' stack check
 
         seg code
 
-        org SL_MENU * $800
+        org SL_MAP * $800
         rorg $F000
-        include "kit_menu.inc"
-        include "cart_rooms.inc"
-        ECHO "slice 0, the menu:", [$F800 - *]d, "bytes free"
+        include "kit_map.inc"
+        ECHO "slice 0, the map:", [$F800 - *]d, "bytes free"
 
-        org SL_SET * $800
+        org SL_MAPPIC * $800
         rorg $F000
-        include "rooms/set.inc"
-        ECHO "slice 1, Settings:", [$F800 - *]d, "bytes free"
+        include "map_pic.inc"
+        include "cart_rooms.inc"
+        ECHO "slice 1, the map's picture and the rooms:", [$F800 - *]d, "bytes free"
 
         org SL_DATA * $800
         rorg $F000
         include "help.inc"
         ECHO "slice 2, help pages:", [$F800 - *]d, "bytes free"
 
-        org SL_SOON * $800
+        org 3 * $800            ; slice 3: empty
         rorg $F000
-        include "rooms/soon.inc"
-        ECHO "slice 3, Soon:", [$F800 - *]d, "bytes free"
+        ds $800, $FF
 
         org SL_SR * $800
         rorg $F000

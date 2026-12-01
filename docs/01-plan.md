@@ -1,6 +1,6 @@
 # Hands-on Algorithms Lab: the plan
 
-**Status, 2026-11-30:** the cartridge builds and its tests pass. A menu of ten rooms: Sorting race, Higher or lower, Tower of discs and Fair shuffle are built, and the other six open a page saying what the room will be.
+**Status, 2026-12-01:** the cartridge builds and its tests pass. Ten rooms, all built, on a map of four regions (decision 24, `rooms/the-map.md`).
 
 ## What it is
 
@@ -28,7 +28,8 @@ From AI Toys and Security Toys, and held by every room in the other two labs:
 1. **The scaffold.** Done 2026-11-30: the menu, a page for each room, `tests/test_scaffold.py`.
 2. **Sorting race**, as the showcase. Done 2026-11-30: `rooms/sorting-race.md`.
 3. The rest, smallest first: Fair shuffle (done 2026-11-30: `rooms/fair-shuffle.md`), Higher or lower (done 2026-11-30: `rooms/higher-or-lower.md`), Tower of discs (done 2026-11-30: `rooms/tower-of-discs.md`), Cloakroom (done 2026-11-30: `rooms/cloakroom.md`), When to stop (done 2026-11-30: `rooms/when-to-stop.md`), Pack the bag (done 2026-11-30: `rooms/pack-the-bag.md`), Squeeze the picture (done 2026-11-30: `rooms/squeeze-the-picture.md`), One queue or many (done 2026-11-30: `rooms/one-queue-or-many.md`), and Shortest way home (done 2026-11-30: `rooms/shortest-way-home.md`): all ten.
-4. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page waits for Michael's word, with the GitHub repository and the address.
+4. **The map**, in place of the menu. Done 2026-12-01: `rooms/the-map.md`.
+5. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page waits for Michael's word, with the GitHub repository and the address.
 
 ## How a room is built
 
@@ -39,4 +40,4 @@ As in the other two labs, and in this order. `HANDOVER.md` says more.
 3. A test that drives the room by joystick and compares it with the model exactly.
 4. A look at the screen in a second emulator.
 5. The spec in `docs/rooms/`.
-6. In `tools/rooms.py` its page becomes a help page saying how to play, and in `src/cart_rooms.inc` and the menu it gets its own room number in place of Soon.
+6. In `tools/rooms.py` its name and help page, its room number in `src/main.asm` and `src/cart_rooms.inc` (its place in `tools/rooms.py`), and a hut in a region of `sims/map_spec.py`.

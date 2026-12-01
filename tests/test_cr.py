@@ -21,10 +21,11 @@ from labtest import Lab, report     # noqa: E402
 from make_font import G             # noqa: E402
 import cr_model as cm               # noqa: E402
 import rooms                        # noqa: E402
+import map_spec                     # noqa: E402
 
 ROM = os.path.join(ROOT, "build", "hands-on-algorithms-lab.bin")
 SYM = os.path.join(ROOT, "build", "hands-on-algorithms-lab.sym")
-ITEM = 5                            # Cloakroom's place on the menu, from 0
+ITEM = 5                            # Cloakroom's place in tools/rooms.py, from 0
 
 
 def dots(lines):
@@ -121,14 +122,11 @@ class Room:
 def main():
     g = Room()
     lab, r = g.lab, g.r
-    lab.frames(40)
-    for _ in range(ITEM):
-        lab.press("D")
-    lab.press(fire=True)
+    map_spec.enter(lab, ITEM + 1)
     lab.frames(40)
     page = [lab.text(row, G) for row in rooms.rows(ITEM)]
     r.append((lab.z("room") == lab.sym["ROOM_CR"] and page == rooms.page(ITEM),
-              f"the menu's sixth room opens its help page: {page[0].strip()!r} ... {page[-1].strip()!r}"))
+              f"from the station's list, it opens on its help page: {page[0].strip()!r} ... {page[-1].strip()!r}"))
 
     lab.frame(fire=True)                             # fire: into the room
     g.frames(1)

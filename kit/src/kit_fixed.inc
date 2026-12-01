@@ -152,6 +152,14 @@ HiGo    ldx #ENABL
 ; put. The bottom line's last cycle is the top line's first: no WSYNC.
       IF (<*) > $98             ; the loop must not cross a page: a taken branch
         jmp .s                  ; across one costs a cycle, and every cycle counts
+        IF (<*) <= $100 - 32    ; the gap holds the picture's tables, if they fit
+KIT_GAP = 1
+ColWLo  .byte <(COL0+WOFF),<(COL1+WOFF),<(COL2+WOFF),<(COL3+WOFF),<(COL4+WOFF),<(COL5+WOFF)
+        .byte <(COL6+WOFF),<(COL7+WOFF),<(COL8+WOFF),<(COL9+WOFF),<(COL10+WOFF),<(COL11+WOFF)
+ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>(COL5+WOFF)
+        .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
+BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
+        ENDIF
         ALIGN 256
       ENDIF
 .s      sta WSYNC
@@ -344,10 +352,12 @@ COL10   = $F300+81
 COL11   = $F300+162
 WOFF    = $400                  ; add to write
 
+    IFNCONST KIT_GAP
 ColWLo  .byte <(COL0+WOFF),<(COL1+WOFF),<(COL2+WOFF),<(COL3+WOFF),<(COL4+WOFF),<(COL5+WOFF)
         .byte <(COL6+WOFF),<(COL7+WOFF),<(COL8+WOFF),<(COL9+WOFF),<(COL10+WOFF),<(COL11+WOFF)
 ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>(COL5+WOFF)
         .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
+    ENDIF
 
 ; Plot: light the dot at column X (0-95), row Y (0-79).
         SUBROUTINE
@@ -384,11 +394,20 @@ Plot    txa
         sta $3F
         rts
 
+    IFNCONST KIT_GAP
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
+    ENDIF
 
 ; Unplot: put out the dot at column X (0-95), row Y (0-79).
+; FlipDot: turn it over. A = what it was, 0 off and not 0 on, with Z set
+; if it was off. Both use g1 and wp, as Plot does, and FlipDot three bytes
+; of stack. Plot keeps a copy of their first part, for speed.
         SUBROUTINE
-Unplot  txa
+Unplot  lda #0
+        beq .go
+FlipDot lda #1
+.go     pha                     ; which
+        txa
         and #7
         sta g1
         txa
@@ -409,10 +428,21 @@ Unplot  txa
         lda #RAM_PIC
         sta $3E
         ldx g1
+        pla
+        bne .flip
         lda BitMask,x
         eor #$FF
         and (wp),y
-        tax
+        jmp .put
+.flip   lda (wp),y
+        pha                     ; as it was
+        eor BitMask,x
+        jsr .put
+        ldx g1
+        pla
+        and BitMask,x
+        rts
+.put    tax
         lda wp+1
         ora #$04                ; the write port
         sta wp+1
@@ -579,6 +609,58 @@ PutPair lda tcol
         inc tcol
         inc tcol
         rts
+
+; The map's three routines in the fixed slice (kit_map.inc): 69 bytes.
+    IFCONST KIT_MAP
+      IFNCONST MAP_RAM
+MAP_RAM = 2                     ; the RAM bank the map keeps its bytes in
+      ENDIF
+; MapKeep: the map's kept bytes, MKEEP on, to RAM bank MAP_RAM (carry set)
+; or back from it (carry clear), so the walker and the rooms visited outlast
+; the rooms. The kit clears only bank 0, the picture. Changes A and X.
+        SUBROUTINE
+MapKeep ldx #MAP_RAM
+        stx $3E
+        ldx #MKEEPN-1
+.l      bcc .ld
+        lda MKEEP,x
+        sta $F400,x
+        bcs .n
+.ld     lda $F000,x
+        sta MKEEP,x
+.n      dex
+        bpl .l
+        lda curslice
+        sta $3F
+        rts
+
+; MapRow: the twelve bytes at MROW to a row of the picture. Y = 79 - the
+; row. Uses wp. About 360 cycles.
+        SUBROUTINE
+MapRow  lda #RAM_PIC
+        sta $3E
+        ldx #11
+.l      lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        sta wp+1
+        lda MROW,x
+        sta (wp),y
+        dex
+        bpl .l
+        lda curslice
+        sta $3F
+        rts
+
+; FarRd: A = the byte at (mw),Y in slice X: a room's data that will not fit
+; in its own slice. Changes X.
+        SUBROUTINE
+FarRd   stx $3F
+        lda (mw),y
+        ldx curslice
+        stx $3F
+        rts
+    ENDIF
 
 ; DrawCell: A = shade 0-16, X = column 0-11, Y = row 0-7 of the 12 by 8
 ; map of 8 by 8 squares in picture rows 0-63. Left out with KIT_NO_CELLS.

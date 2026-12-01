@@ -1,21 +1,18 @@
-"""The rooms planned for the cartridge, and their menu and help pages.
+"""The rooms, their names and their help pages.
 
-    python3 tools/rooms.py OUT_FOLDER     writes cart_menu.inc and help.inc there
+    python3 tools/rooms.py OUT_FOLDER     writes help.inc there
 
-One place for the menu's names and each room's page, so the cartridge and
-its test read the same words. Until a room is built its entry opens Soon,
-which shows the page below. When a room is built, it gets its own room
-number in src/cart_rooms.inc, and an entry in BUILT here: the name of that
-number, and a help page saying how to play, which the room shows first.
+One place for each room's name and page, so the cartridge, the map
+(sims/map_spec.py) and the tests read the same words. A room's number is
+its place here, from 1: room 0 is the map. Each has an entry in BUILT: the
+name of its number in src/main.asm, and a help page saying how to play,
+which the room shows first. Its help page's number is its place, from 0.
 """
 import os, sys
 
-TITLE = " HANDS-ON ALGORITHMS LAB"
-NOT_YET = ("NOT BUILT YET", "SELECT FOR THE MENU")
-ROWS = (0, 16, 24, 32, 40, 56, 72)      # where a Soon page's seven lines go
-HELP_ROWS = (0, 16, 24, 32, 48, 56, 64) # and a built room's: three lines on it, three on how to play
+HELP_ROWS = (0, 16, 24, 32, 48, 56, 64) # a help page's lines: three on the room, three on how to play
 
-# (the menu's name, four lines saying what the room will be)
+# (its name, four lines saying what the room is, for the landing page)
 ROOMS = [
     ("SORTING RACE", ("BUBBLE, INSERTION AND", "QUICK SORT THE SAME", "SHELF SIDE BY SIDE,", "COUNTING EVERY COMPARE.")),
     ("HIGHER OR LOWER", ("FIND ONE WORD IN A", "MILLION. HALVE THE", "PAGES EACH GUESS: 20", "GUESSES AT MOST.")),
@@ -27,11 +24,10 @@ ROOMS = [
     ("SQUEEZE THE PICTURE", ("A PICTURE AS RUNS: 12", "DARK, 3 LIGHT, 7 DARK.", "DRAW, AND WATCH IT", "SHRINK, OR GROW.")),
     ("TOWER OF DISCS", ("MOVE THE TOWER A DISC", "AT A TIME, NEVER BIG", "ON SMALL. ONE DISC MORE", "DOUBLES THE MOVES.")),
     ("FAIR SHUFFLE", ("SHUFFLE A DECK TEN", "THOUSAND TIMES. THE", "OBVIOUS WAY FAVOURS", "SOME ORDERS. COUNT THEM.")),
-    ("SETTINGS", ("LINES OR FLICKER.", "", "", "")),
 ]
 
-# The rooms built: their place on the menu, the name of their room number in
-# src/main.asm, and six lines under the title.
+# Each room: its place above, the name of its room number in src/main.asm,
+# and six lines under the title.
 BUILT = {
     0: ("ROOM_SR", ("BUBBLE, INSERTION AND", "QUICK SORT, ONE COMPARE", "A TICK EACH. WHO WINS?",
                     "UP, DOWN: THE SHELF.", "RESET: DEAL IT AGAIN.", "FIRE: START THE RACE.")),
@@ -51,8 +47,6 @@ BUILT = {
                     "STICK: WHERE TO GO.", "FIRE: SPREAD, OR PAUSE.", "RESET: A NEW TOWN.")),
     8: ("ROOM_TW", ("MOVE THE TOWER TO THE", "RIGHT, A DISC AT A TIME,", "NEVER BIG ON SMALL.",
                     "UP, DOWN: DISCS.", "LEFT, RIGHT: HOW FAST.", "FIRE: START, OR PAUSE.")),
-    10: ("ROOM_SET", ("THE PICTURE IS DRAWN IN", "  LINES: ALL, EACH FRAME", "  FLICKER: HALF A FRAME",
-                      "FLICKER NEEDS A 60 HZ", "SCREEN, OR HALF IS LOST.", "UP, DOWN: CHOOSE.")),
     9: ("ROOM_FS", ("SHUFFLE 3 CARDS 10,000", "TIMES. THE OBVIOUS WAY:", "SWAP EACH WITH ANY CARD.",
                     "LEFT, RIGHT: AN ORDER.", "RESET: COUNT AGAIN.", "FIRE: SHUFFLE, OR PAUSE.")),
 }
@@ -65,42 +59,28 @@ def check(s, n, what):
 
 
 def page(i):
-    name, lines = ROOMS[i]
-    if i in BUILT:
-        lines = BUILT[i][1]
-    else:
-        lines = lines + NOT_YET
-    return [check(name.center(24), 24, "title")] + [check(l, 24, name).ljust(24) for l in lines]
+    name = ROOMS[i][0]
+    return [check(name.center(24), 24, "title")] + [check(l, 24, name).ljust(24) for l in BUILT[i][1]]
 
 
 def rows(i):
-    return HELP_ROWS if i in BUILT else ROWS
+    return HELP_ROWS
 
 
 def room(i):
-    """The name of the room number entry i opens."""
-    return BUILT[i][0] if i in BUILT else "ROOM_SOON"
-
-
-def menu_name(i):
-    return check(ROOMS[i][0], 22, "menu name").ljust(22)
+    """The name of room number i + 1."""
+    return BUILT[i][0]
 
 
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     n = len(ROOMS)
-    with open(os.path.join(out, "cart_menu.inc"), "w") as f:
-        f.write("; Written by tools/rooms.py. The menu's title (24 characters) and its entries (22).\n")
-        f.write(f'MenuTitle .byte "{check(TITLE, 24, "title").ljust(24)}"\n')
-        f.write("ItemLo  .byte " + ", ".join(f"<I{i}" for i in range(n)) + "\n")
-        f.write("ItemHi  .byte " + ", ".join(f">I{i}" for i in range(n)) + "\n")
-        f.write("MenuRoom .byte " + ", ".join(room(i) for i in range(n)) + "\n")
-        for i in range(n):
-            f.write(f'I{i:<6} .byte "{menu_name(i)}"\n')
-        f.write(f"        IF NITEMS != {n}\n            ECHO \"NITEMS is not {n}, the rooms in tools/rooms.py\"\n            ERR\n        ENDIF\n")
+    assert sorted(BUILT) == list(range(n))
+    for i in range(n):
+        check(ROOMS[i][0], 20, "name")
     with open(os.path.join(out, "help.inc"), "w") as f:
-        f.write("; Written by tools/rooms.py. A help page for each menu entry, in its order:\n")
+        f.write("; Written by tools/rooms.py. A help page for each room, in its order:\n")
         f.write("; seven picture rows, then seven lines of 24 characters.\n")
         f.write("HelpLo  .byte " + ", ".join(f"<Help{i}" for i in range(n)) + "\n")
         f.write("HelpHi  .byte " + ", ".join(f">Help{i}" for i in range(n)) + "\n")

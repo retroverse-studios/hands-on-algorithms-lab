@@ -2,6 +2,40 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: check_page.py finds the picture wherever the player puts it
+
+`tools/check_page.py` cut the emulator's picture out of its screenshot where the first players drew it, centred with the switches under it. Hands-on AI Lab's player now has its controls in a panel beside the picture, as Wake Diver's does, and the cut took in the panel's grey text, so the green check failed with the cartridge working. The picture is now found as the box of black pixels: the page round it is dark blue, never black. It passes with either layout. Nothing to change in a cartridge.
+
+## 2026-12-01: a cartridge may open on a map (KIT_MAP)
+
+Hands-on AI Lab's map of islands, made the kit's: `src/kit_map.inc` and `kit_map_zp.inc`, its model `tools/map_model.py`, which also writes a cartridge's tables and picture, and `tools/maptest.py`, which walks it beside the model. A cartridge describes its map as a `Spec` in Python: its picture, its regions and rooms, a box round each place. Asked for by Hands-on Algorithms Lab, which opens on it. `KIT.md`, "Opening on a map". The example opens on a map of two regions with `make -C example test-map`.
+
+A cartridge without `KIT_MAP` has nothing to change, and builds byte for byte as before. To open on the map: the steps in `KIT.md`. Hands-on AI Lab's own map has its own `MapKeep` and `FarRd` in its fixed slice, which must come out when it moves to the kit's; the kit's keeps two bytes of mark, not one, and nine bytes in all where it kept eight. Its walker is its boat.
+
+## 2026-12-01: the scanline loop's gap holds the picture's tables
+
+With scanlines, the scanline kernel's loop must start a fresh page when it would otherwise cross one, and the bytes before it were padding. If 32 bytes or more are free there, `ColWLo`, `ColWHi` and `BitMask` now go in the gap instead of later in the fixed slice. Asked for by Hands-on AI Lab, 18 bytes short for its display switch. `KIT.md`, "Scanlines, not flicker".
+
+A cartridge has nothing to change. Without scanlines, or when the gap is too small, the kit builds byte for byte as before. The tables keep their names, so code that reads them is unchanged.
+
+## 2026-12-01: FlipDot, beside Plot and Unplot
+
+The kit has `FlipDot`: turn the dot at column X, row Y over, and say what it was (A, and Z set if it was off). `Unplot` now shares its code, so the two cost 9 bytes more than `Unplot` did alone, and `Unplot` takes about 15 cycles more. Asked for by Hands-on AI Lab, which had its own `FlipDot` in its fixed slice and needed the room for a display switch. `KIT.md`, "The picture". The example does not use either; Hands-on AI Lab's tests drive both through eight rooms.
+
+A cartridge with its own `FlipDot` must take it out, or rename it, before copying this kit in. A unit of work that calls `Unplot` many times should be measured again.
+
+## 2026-12-01: MulSA may be left out
+
+A cartridge may define `KIT_NO_MULSA`, and `MulSA`, the slow multiply without tables, is left out of the fixed slice: 43 bytes. Asked for by Hands-on AI Lab, which never calls it and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-roomtab`, which now defines it too, and `tests/test_mul.py` still checks `MulSA` itself.
+
+A cartridge has nothing to change: without it the kit builds byte for byte as before.
+
+## 2026-12-01: designing a lab, and a lab opens on a map
+
+`KIT.md` has a new section, "Designing a lab": the rules every lab follows (one idea a room, 90 seconds, a "wait, what?" moment, a spec, a model and a test, rooms named for what the player sees), and a new one from Michael: a lab opens on a map of its themes, islands of rooms, not on a list. Hands-on AI Lab is building the first map; the kit will have it after that.
+
+A cartridge has nothing to change yet. Each lab should choose its islands with Michael.
+
 ## 2026-11-30: the multiply and the shaded squares may be left out
 
 A cartridge may define `KIT_NO_MULTIPLY`, and the multiply is left out of the fixed slice and needs no `SL_SQUARES` slice, or `KIT_NO_CELLS`, and `DrawCell` and its table of shades are left out. Asked for by Hands-on Algorithms Lab, which uses neither and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-lean`.

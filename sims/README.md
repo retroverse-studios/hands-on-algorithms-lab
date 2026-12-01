@@ -14,4 +14,4 @@ The Python model of each room, in whole numbers the 6507 can match: the answer k
 | `sq_model.py` | Squeeze the picture. The five ready-made pictures, drawing, the run-length count and its percent, and noise over 200 pictures. `tools/make_sq.py` writes its text and tables into the ROM |
 | `qu_model.py` | One queue or many. Both shops minute by minute, 200 days at each level, and how long the lines get. `tools/make_qu.py` writes its text and tables into the ROM |
 | `sw_model.py` | Shortest way home. The towns, Dijkstra's spread, checked against Bellman-Ford on 1,000 towns, and how many places are settled before the one asked for. `tools/make_sw.py` writes its text and tables into the ROM |
-| `set_model.py` | Settings. Lines or flicker, and the page with its mark |
+| `map_spec.py` | The map, room 0: its picture, regions and places. The model is the kit's, `kit/tools/map_model.py`, which writes the map's tables into the ROM from this |
