@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-algorithms.retroverse.studio/assets/art/hero.jpg">
 <meta property="og:url" content="https://hands-on-algorithms.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, moving a tower, shuffling a deck, and six more to come. The console does every sum.">
+<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, moving a tower, shuffling a deck, and six more. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Crect x='4' y='20' width='5' height='8' fill='%238ad88a'/%3E%3Crect x='11' y='14' width='5' height='14' fill='%238ad88a'/%3E%3Crect x='18' y='8' width='5' height='20' fill='%238ad88a'/%3E%3Crect x='25' y='3' width='4' height='25' fill='%23f0a040'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, as Hands-on AI Lab's
@@ -70,8 +70,35 @@ h2 { font-size: 1.6rem; margin: 3.5rem 0 1rem; }
 .btn.primary:hover { background: #fff; border-color: #fff; color: #111; }
 .btn small { font-weight: 400; color: #444; }
 
-.player { width: 100%; height: min(82vh, 780px); border: 1px solid var(--line); background: #000; display: block; margin-top: 1rem; }
-.keys { color: var(--dim); font-size: .92rem; margin: .75rem 0 0; max-width: 52rem; }
+.map { margin: 1.5rem 0; max-width: 40rem; }
+.map img { width: 100%; height: auto; display: block; border: 1px solid var(--line); image-rendering: pixelated; }
+.map figcaption { color: var(--dim); font-size: .9rem; margin-top: .5rem; }
+/* ---- the player, after Wake Diver's: the screen, and its controls beside it ---- */
+.player { border: 1px solid var(--line); background: var(--panel); padding: 1rem; margin-top: 1.25rem;
+          display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem; align-items: start; }
+@media (max-width: 860px) { .player { grid-template-columns: 1fr; } }
+.screen { position: relative; background: #000; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
+.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+.screen .cover { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1rem;
+                 text-align: center; padding: 1rem; background: rgba(0,0,0,.35); z-index: 0; }
+.screen .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: -1;
+                     image-rendering: pixelated; opacity: .45; }
+.screen .cover[hidden] { display: none; }
+.screen .cover .btn { font: 700 1rem/1 var(--mono); letter-spacing: .15em; padding: .9rem 1.6rem; }
+.screen .cover .keys { color: var(--ink); text-shadow: 0 1px 6px #000; margin: 0; }
+.side h3 { font: 700 .75rem/1.4 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--hot); margin: 1.25rem 0 .5rem; }
+.side h3:first-child { margin-top: 0; }
+.controls { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.controls td { padding: .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--dim); }
+.controls td:first-child { color: var(--ink); white-space: nowrap; padding-right: .75rem; }
+kbd { font: .75rem var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; padding: .05rem .35rem;
+      border-radius: 3px; background: var(--bg); color: var(--ink); }
+.switches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.switches .btn { font: 600 .75rem/1 var(--mono); letter-spacing: .1em; padding: .6rem .8rem; }
+.switches .btn[disabled] { opacity: .45; cursor: default; }
+.keys { color: var(--dim); font-size: .85rem; margin: .75rem 0 0; }
+#play > .over { margin: 3.5rem 0 .5rem; }
+#play > .over + h2 { margin-top: 0; }
 
 /* ---- the rooms as boxes on a shelf ---- */
 .shelf { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
@@ -150,21 +177,50 @@ footer p { max-width: 48rem; }
   <p>Hands-on Algorithms Lab is a set of rooms for the Atari 2600, each an everyday problem and the algorithm that solves it: putting a shelf in order, shuffling a deck fairly, finding a word in a dictionary, packing a bag, choosing a queue. Hands-on as a museum exhibit is: push the stick and watch what happens. Each room is cut down to one idea, shows it working, and has a moment where the obvious answer turns out wrong. Take the idea away and use it on a real problem.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>4 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>10 rooms</small></a>
     <a class="btn" href="downloads/hands-on-algorithms-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
 </section>
 
 <section id="play">
+  <p class="over">Ten rooms &middot; four regions &middot; one map</p>
   <h2>Play it here</h2>
-  <iframe class="player" src="play/" title="Hands-on Algorithms Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. In Sorting race, Space races and pauses, up and down choose the kind of shelf, and RESET deals again. In Higher or lower, left and right move the pointer and Space guesses there; up and down change the size of the book. In Tower of discs, up and down choose the discs, left and right the speed, and Space starts and pauses. In Fair shuffle, Space shuffles and pauses, left and right choose an order to read its counts, and RESET counts again. In Cloakroom, Space hangs coats until two want one peg, up and down choose the pegs, and right keeps it going nonstop. In When to stop, Space brings the flats, held it keeps going; up and down choose how many flats, left and right how many to look at first. In Pack the bag, Space brings new things once packed, up and down choose the bag, and RESET brings back the first things. In Squeeze the picture, the stick moves the cursor, Space held draws (or rubs out, started on a lit dot), and RESET gives the next picture. In One queue or many, Space opens and pauses the shops, up and down choose how busy, and left and right how fast. In Shortest way home, the stick chooses where to go, Space spreads from home and pauses, and RESET makes a new town. The last entry, Settings, draws the picture as lines or as flicker. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p>Switch on and the cartridge opens on its map. Walk to a region, press fire, and choose a room from its list. Each room opens on a help page with its own controls.</p>
+  <div class="player">
+    <div class="screen" id="box">
+      <canvas id="screen" tabindex="0" aria-label="The console's picture. Click it, then use the arrow keys and Space."></canvas>
+      <div class="cover" id="cover">
+        <img src="assets/map.png" width="640" height="424" alt="">
+        <button class="btn primary" id="power" type="button">POWER ON</button>
+        <span class="keys" id="note">The cartridge runs in a 2600 emulator in your browser.</span>
+      </div>
+    </div>
+    <div class="side">
+      <h3>Controls</h3>
+      <table class="controls">
+        <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>The stick. Walk the map, choose a room, work its knobs</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Fire. Open a region's list, go in, start a room</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td>SELECT: back to the map</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>RESET: the room from the start</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Full screen</td></tr>
+      </table>
+      <h3>Console</h3>
+      <div class="switches" role="group" aria-label="Console switches">
+        <button class="btn" id="select" type="button" disabled>SELECT</button>
+        <button class="btn" id="reset" type="button" disabled>RESET</button>
+        <button class="btn" id="full" type="button" disabled>FULL SCREEN</button>
+      </div>
+      <p class="keys">On the map, the station lists every room A to Z, the signpost takes you to one you have not seen, and the aerial switches the picture between lines and flicker. A room you have been in fills its hut.</p>
+      <p class="keys">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/">The player on its own page.</a></p>
+    </div>
+  </div>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
   <p>All ten are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <figure class="map"><img src="assets/map.png" width="640" height="424" alt="The map the cartridge opens on: houses for the town, stalls for the market, two peaks, a lake, a signpost, an aerial and a station, with a hut for each room"><figcaption>The cartridge opens on a map. The town holds sorting and finding, the market choosing well, the mountains getting there, and the lake chance and codes. A room's hut fills in once you have been in.</figcaption></figure>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -172,7 +228,7 @@ footer p { max-width: 48rem; }
         <img src="assets/sort-nearly-over.png" alt="Three shelves of bars, all sorted: insertion first at 16 comparisons, quicksort last at 91"></span>
       <div class="no">01 &middot; Playable</div>
       <h3>Sorting race</h3>
-      <div class="where">Sorting</div>
+      <div class="where">Town &middot; Sorting</div>
       <p><b>Bubble, insertion and quick sort race on the same shelf of fifteen bars</b>, one comparison each a tick. On a shuffled shelf quicksort wins nine times in ten. Turn the shelf to nearly sorted and insertion sort is done in 16, while quicksort, the champion, comes last at about 90: its shelf already looks sorted and it keeps on checking.</p>
     </li>
     <li>
@@ -181,7 +237,7 @@ footer p { max-width: 48rem; }
         <img src="assets/search-found.png" alt="Six guesses, each told higher or lower, closing in on page 736,956: found it in 18 guesses"></span>
       <div class="no">02 &middot; Playable</div>
       <h3>Higher or lower</h3>
-      <div class="where">Searching</div>
+      <div class="where">Town &middot; Searching</div>
       <p><b>The console picks a page of a book; you guess, and it says higher or lower.</b> Press fire and nothing else, and every guess lands in the middle of what is left: binary search. Any page of a million takes 20 guesses at most. Double the book and it takes 21. Move the pointer to guess elsewhere, and see what that costs.</p>
     </li>
     <li>
@@ -190,7 +246,7 @@ footer p { max-width: 48rem; }
         <img src="assets/bag-done.png" alt="Eight things, greedy's bag worth 18 and the best bag worth 21, and the line BEST LEAVES OUT BEST BUY"></span>
       <div class="no">03 &middot; Playable</div>
       <h3>Pack the bag</h3>
-      <div class="where">The knapsack problem</div>
+      <div class="where">Market &middot; The knapsack problem</div>
       <p><b>Eight things and a bag that holds only so many kilos.</b> Greedy takes the best value for its weight first, and the console then tries all 256 bags. Greedy looks clever and loses about a quarter of the time; with the first things the best bag leaves the best buy at home.</p>
     </li>
     <li>
@@ -199,7 +255,7 @@ footer p { max-width: 48rem; }
         <img src="assets/stop-done.png" alt="Twenty-four bars, the taken one marked, and the line TOOK THE BEST"></span>
       <div class="no">04 &middot; Playable</div>
       <h3>When to stop</h3>
-      <div class="where">Optimal stopping</div>
+      <div class="where">Market &middot; Optimal stopping</div>
       <p><b>Flats come one at a time, and there is no going back.</b> Look at the first 37% and take none, then take the next one better than all of them. It gets the very best about 37% of the time, whether there are 12 flats or 48. Hold fire and watch the count settle there.</p>
     </li>
     <li>
@@ -208,7 +264,7 @@ footer p { max-width: 48rem; }
         <img src="assets/queue-closed.png" alt="Two shops of four tills with their lines, and the line CLOSED. ONE LINE WINS"></span>
       <div class="no">05 &middot; Playable</div>
       <h3>One queue or many</h3>
-      <div class="where">Queueing</div>
+      <div class="where">Market &middot; Queueing</div>
       <p><b>The same shoppers come to two shops of four tills:</b> one with a single line, one with a line at each till. The single line waits less, every day. And at 95% busy everyone waits about three times as long as at 80%: a little busier, a lot more waiting.</p>
     </li>
     <li>
@@ -217,7 +273,7 @@ footer p { max-width: 48rem; }
         <img src="assets/cloak-clash.png" alt="A grid of pegs with a few coats hung, and the line MOKO HAS IT"></span>
       <div class="no">06 &middot; Playable</div>
       <h3>Cloakroom</h3>
-      <div class="where">Hashing</div>
+      <div class="where">Town &middot; Hashing</div>
       <p><b>Each coat's peg is worked out from its owner's name,</b> so it is found again at once. But how many coats before two names want the same peg? With 365 pegs, about 24 on average, far sooner than people guess. Fewer pegs, and it comes only a little sooner.</p>
     </li>
     <li>
@@ -226,16 +282,16 @@ footer p { max-width: 48rem; }
         <img src="assets/home-spreading.png" alt="A town of roads, the places near home boxed, LOOKED AT 10 OF 24"></span>
       <div class="no">07 &middot; Playable</div>
       <h3>Shortest way home</h3>
-      <div class="where">Dijkstra's algorithm</div>
+      <div class="where">Mountains &middot; Dijkstra's algorithm</div>
       <p><b>The quickest way across town:</b> spread out from home, settling the nearest place first, and the first time a place is settled, the way to it is the shortest. Ask for the far corner and it settles all 24 places first; ask for one near home and it is done after a handful. One trip, not the travelling salesman's tour of Hands-on AI Lab.</p>
     </li>
-    <li class="later">
+    <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 8</span><span class="b-no">8</span>
         <span class="b-title" style="font-size:7.9cqw">Squeeze The Picture</span><span class="b-tag">Noise gets bigger</span><span class="b-rules"></span>
         <img src="assets/squeeze-noise.png" alt="A canvas of noise, squeezed to 2,356 bytes: 409%, bigger than raw"></span>
       <div class="no">08 &middot; Playable</div>
       <h3>Squeeze the picture</h3>
-      <div class="where">Run-length encoding</div>
+      <div class="where">Lake &middot; Run-length encoding</div>
       <p><b>Making a file smaller, on the console's own picture:</b> keep it as runs of dark and light instead of dot by dot. Draw, and watch the size. The house squeezes to 22% of the raw 576 bytes. Noise comes out at 400%, four times bigger than the picture it squeezes.</p>
     </li>
     <li>
@@ -244,7 +300,7 @@ footer p { max-width: 48rem; }
         <img src="assets/tower-moving.png" alt="Three poles with discs part way across, move 40 of 127"></span>
       <div class="no">09 &middot; Playable</div>
       <h3>Tower of discs</h3>
-      <div class="where">Recursion</div>
+      <div class="where">Mountains &middot; Recursion</div>
       <p><b>The Towers of Hanoi, solved by the console by recursion:</b> to move a tower, move the tower above the bottom disc out of the way, move the bottom disc, then move that tower back on top. Up to fifteen discs. Flat out, ten take 10 seconds and eleven take 20. At a move a second, twenty would take twelve days.</p>
     </li>
     <li>
@@ -253,7 +309,7 @@ footer p { max-width: 48rem; }
         <img src="assets/shuffle-done.png" alt="Six orders of three cards with two bars each: the top bars uneven, the bottom bars level on a dotted line"></span>
       <div class="no">10 &middot; Playable</div>
       <h3>Fair shuffle</h3>
-      <div class="where">Chance</div>
+      <div class="where">Lake &middot; Chance</div>
       <p><b>Three cards shuffled ten thousand times, two ways.</b> The obvious way, swapping each card with any card, has 27 equally likely runs for 6 orders, and 27 will not share out into 6: three orders come up a quarter more often than the others, every time. Fisher-Yates has 6 runs for 6 orders, and its bars sit level.</p>
     </li>
   </ul>
@@ -282,5 +338,65 @@ footer p { max-width: 48rem; }
   <p>Atari is a trademark of its owner, which has no connection with this project.</p>
 </div></footer>
 
+<script src="play/stellerator-embedded.js"></script>
+<script>
+// The player, as play/index.html has it, here in the page.
+(function () {
+  'use strict';
+  var ROM = 'downloads/hands-on-algorithms-lab.bin';
+  var canvas = document.getElementById('screen'), cover = document.getElementById('cover');
+  var power = document.getElementById('power'), note = document.getElementById('note');
+  var buttons = ['select', 'reset', 'full'].map(function (id) { return document.getElementById(id); });
+  var st = null, panel = null;
+
+  function hold(sw) {                      // a console switch pressed for a moment
+    if (!sw) return;
+    sw.toggle(true);
+    setTimeout(function () { sw.toggle(false); }, 150);
+    canvas.focus();
+  }
+
+  async function start() {
+    if (st) return;
+    power.disabled = true;
+    power.textContent = 'LOADING';
+    try {
+      var S = $6502.Stellerator;
+      var response = await fetch(ROM);
+      if (!response.ok) throw new Error('the ROM did not load: ' + response.status);
+      var rom = new Uint8Array(await response.arrayBuffer());
+      st = new S(canvas, 'play/worker/stellerator.js', {
+        gamma: 1,
+        scalingMode: S.ScalingMode.qis,
+        tvEmulation: S.TvEmulation.composite,
+        phosphorLevel: 0.5,              // the 96 by 80 picture draws half its columns a frame
+        scanlineLevel: 0.2
+      });
+      // 3E over 64K is not recognised by its size, so the type is given.
+      await st.run(rom, S.TvMode.ntsc, { cartridgeType: 'bankswitch_3E' });
+      panel = st.getControlPanel();
+      cover.hidden = true;
+      buttons.forEach(function (b) { b.disabled = false; });
+      canvas.focus();
+      window.addEventListener('resize', function () { st.isFullscreen() || st.resize(); });
+    } catch (e) {
+      st = null;
+      power.disabled = false;
+      power.textContent = 'POWER ON';
+      note.textContent = 'Could not start: ' + e.message + '. This page has to come from a web server, not from a file.';
+    }
+  }
+
+  power.addEventListener('click', start);
+  buttons[0].addEventListener('click', function () { hold(panel && panel.select()); });
+  buttons[1].addEventListener('click', function () { hold(panel && panel.reset()); });
+  buttons[2].addEventListener('click', function () { st && st.toggleFullscreen(); });
+  // the keys that play should not scroll the page, once the picture has them
+  window.addEventListener('keydown', function (e) {
+    if (st && document.activeElement === canvas && [32, 37, 38, 39, 40].indexOf(e.keyCode) >= 0) e.preventDefault();
+  });
+  if (new URLSearchParams(location.search).get('autostart') === '1') start();
+})();
+</script>
 </body>
 </html>
