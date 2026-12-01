@@ -66,4 +66,4 @@ Every room in the other two labs went through the same steps, and every bug foun
 
 1. Michael plays the rooms and the map, in Stella and on a console, with the play testers' notes, and says what to change. The map's picture is a first try.
 2. More rooms, each joining a region of the map.
-3. The DNS record for hands-on-algorithms.retroverse.studio, if it is not yet in place.
+3. `MANUAL.md` is the player's and teacher's manual, with each idea's history; its dates and stories are checked in `docs/sources.md`, section 4. A new room gets an entry there, with its story, and a row in its table of years.

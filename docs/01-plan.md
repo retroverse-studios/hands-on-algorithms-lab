@@ -29,7 +29,8 @@ From AI Toys and Security Toys, and held by every room in the other two labs:
 2. **Sorting race**, as the showcase. Done 2026-11-30: `rooms/sorting-race.md`.
 3. The rest, smallest first: Fair shuffle (done 2026-11-30: `rooms/fair-shuffle.md`), Higher or lower (done 2026-11-30: `rooms/higher-or-lower.md`), Tower of discs (done 2026-11-30: `rooms/tower-of-discs.md`), Cloakroom (done 2026-11-30: `rooms/cloakroom.md`), When to stop (done 2026-11-30: `rooms/when-to-stop.md`), Pack the bag (done 2026-11-30: `rooms/pack-the-bag.md`), Squeeze the picture (done 2026-11-30: `rooms/squeeze-the-picture.md`), One queue or many (done 2026-11-30: `rooms/one-queue-or-many.md`), and Shortest way home (done 2026-11-30: `rooms/shortest-way-home.md`): all ten.
 4. **The map**, in place of the menu. Done 2026-12-01: `rooms/the-map.md`.
-5. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page waits for Michael's word, with the GitHub repository and the address.
+5. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page is live at hands-on-algorithms.retroverse.studio, with the player in the page (2026-12-01).
+6. **The manual**, `MANUAL.md`, with the history of each idea. Done 2026-12-01.
 
 ## How a room is built
 

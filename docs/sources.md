@@ -52,3 +52,27 @@ These are the "wait, what?" moments in `ideas.md`. They are standard results, wr
 | *Algorithms to Live By*, by Brian Christian and Tom Griffiths (2016), covers optimal stopping, sorting, caching, scheduling and more as everyday problems | Remembered. Named so that this cartridge does not copy its title. Not read for this project |
 | One shared line waits less than a line at each till, and waits grow steeply as a shop nears full use | The room's model, `sims/qu_model.py`, 200 days at each level. The general result is standard queueing theory (pooled servers; waiting time rising as 1 / (1 − utilisation)), remembered, not read for this project |
 | Dijkstra's algorithm gives the shortest distances when no road is negative, and a place's distance is final when it is settled | The room's model, `sims/sw_model.py`, checked against Bellman-Ford on 1,000 towns. The algorithm is E. W. Dijkstra's (1959), remembered, not read for this project |
+
+## 4. The manual's history
+
+Each date, name and story in `MANUAL.md`, "A walk through the history" and "Its story", checked on the web on 2026-12-01 by a research agent working for Claude, against the sources below. Read through the agent's report, not first hand. What it could not confirm is left out of the manual.
+
+| Claim | Source |
+|---|---|
+| Friend's "sorting by exchange", 1956; "bubble sort" in print by 1962 (Iverson); Knuth's "nothing to recommend it, except a catchy name" | Owen Astrachan, "Bubble Sort: An Archaeological Algorithmic Analysis", users.cs.duke.edu/~ola/bubble/bubble.html, citing Friend, *J. ACM* 3 (1956) and Knuth, *TAOCP* vol. 3 |
+| Quicksort thought of in Moscow, 1959, for machine translation; bubble sort thought of first and turned down; coded at Elliott Brothers, London; the sixpence bet | Hoare's oral history, Computer History Museum, 2006 (archive.computerhistory.org, 102658017); Hoare, "The Emperor's Old Clothes", Turing Lecture, 1980. Published as Algorithms 63 and 64, *CACM* 4(7), 1961 |
+| Binary search first mentioned by Mauchly in the Moore School lectures, 1946; a version correct for every length about 1960 (Lehmer) | Wikipedia, "Binary search algorithm", citing Knuth, *TAOCP* vol. 3, 6.2.1 |
+| About one in ten professional programmers wrote a correct binary search | Bentley, *Programming Pearls*, column 4, through quotations, not the book itself |
+| Bloch's bug: `(low + high) / 2` overflowing, in java.util.Arrays for about nine years, and in Bentley's own version | Joshua Bloch, "Extra, Extra: Read All About It: Nearly All Binary Searches and Mergesorts are Broken", Google Research blog, 2 June 2006 |
+| Hashing: Luhn's IBM memo, January 1953; Amdahl, Boehme, Rochester and Samuel at about the same time; "hash" first in print 1967, and Knuth's "undignified word" | Knuth, *TAOCP* vol. 3, 6.4, history, as quoted at gwern.net |
+| The birthday problem: 23 people for better than even, credited to Harold Davenport, in print by 1939 | Wikipedia, "Birthday problem"; the 50.7% recomputed |
+| Mathews, "On the partition of numbers", 1897; George Dantzig's greedy rule, *Operations Research* 5(2), 1957 | Wikipedia, "Knapsack problem", citing both. The story that Tobias Dantzig named the problem is folklore (Cacchiani and others, 2022) and is not in the manual |
+| Merkle and Hellman's knapsack code, 1978, broken by Shamir, 1982 | J. C. Lagarias, on the attack, dept.math.lsa.umich.edu/~lagarias/doc/1218attack.pdf |
+| Kepler's eleven candidates, 1611 to 1613: friends pressed him to the fourth, who refused; he married the fifth, Susanna Reuttinger, in October 1613. Gardner's "game of googol", *Scientific American*, February 1960 | Thomas Ferguson, "Who Solved the Secretary Problem?", *Statistical Science* 4(3), 1989 |
+| Erlang at the Copenhagen Telephone Company, 1909 paper on random calls; Kendall's notation, 1953; Little's law, 1961 | MacTutor, "Agner Krarup Erlang"; Kendall, *Ann. Math. Stat.* 24(3), 1953; Little, *Operations Research* 9(3), 1961 |
+| Dijkstra in 1956, for the ARMAC, on a café terrace with his fiancée after shopping, "a twenty-minute invention", without pencil and paper; published 1959, *Numerische Mathematik* 1, pages 269 to 271 | Dijkstra's interview with Philip Frana, 2001, in *CACM* 53(8), 2010, as quoted by David Gries, courses.cs.cornell.edu/cs2110/2017sp/online/shortestPath/01shortestPathHistory.pdf |
+| Lucas's tower, 1883, sold as by "Professor N. Claus, of Siam"; the legend of 64 golden discs at Benares on the box; 2^64 − 1 moves, about 585 billion years at one a second | Paul Stockmeyer's translation of the 1883 leaflet, cs.wm.edu/~pkstoc/page_1.html; the years computed |
+| Fisher and Yates, 1938; Durstenfeld, Algorithm 235, *CACM* 7(7), 1964; Knuth | Wikipedia, "Fisher–Yates shuffle" |
+| The online poker shuffle, 1999: the obvious way, seeded from the time of day; five known cards gave away the deck | Arkin and others, Reliable Software Technologies, "How We Learned to Cheat at Online Poker", 1999, at datamation.com |
+| Golomb, "Run-length encodings", *IEEE Trans. Information Theory* 12(3), 1966; Robinson and Cherry, television, *Proc. IEEE* 55(3), 1967; fax Group 3 run lengths, CCITT T.4, 1980; PackBits and MacPaint, 1984 | Wikipedia, "Run-length encoding"; Apple Technical Note TN1023 |
+| The unit of telephone traffic, the erlang, is named after Erlang | Remembered, not checked |

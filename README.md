@@ -4,7 +4,9 @@ A cartridge for the Atari 2600 of everyday problems and the algorithms that solv
 
 It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retroverse.studio/) and Hands-on Security Lab, and is built on the same framework, the lab kit. No processor in the cartridge: the console's 6507 does every sum.
 
-**Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)** (once its DNS record is in place).
+**Play it in a browser: [hands-on-algorithms.retroverse.studio](https://hands-on-algorithms.retroverse.studio/)**.
+
+**The manual: [MANUAL.md](MANUAL.md).** How to play, the map, something to try in each room, and where each idea came from, from Kepler choosing a wife in 1613 to a bug in binary search found in 2006.
 
 **Status, 2026-12-01:** ten rooms, all built, on a map of four regions.
 
