@@ -97,6 +97,6 @@ Measured with `make run` on 1,300 frames of a shuffled race, a change of kind an
 
 ## Not done
 
-- No sound. A click for each swap, or a note for each finish, would help; the kit leaves the sound registers to the room.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a note for each sort as it finishes, higher for first; no click for each comparison. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The cursor is not used. The comparisons being made are not marked; only their results show.
 - No choice of speed, and no "already in order" shelf.

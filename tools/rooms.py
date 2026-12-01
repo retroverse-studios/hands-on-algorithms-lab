@@ -1,6 +1,8 @@
 """The rooms, their names and their help pages.
 
-    python3 tools/rooms.py OUT_FOLDER     writes help.inc there
+    python3 tools/rooms.py OUT_FOLDER     writes help.inc there, and
+                                          help_xx.inc for each room past
+                                          the eleventh
 
 One place for each room's name and page, so the cartridge, the map
 (sims/map_spec.py) and the tests read the same words. A room's number is
@@ -11,6 +13,9 @@ which the room shows first. Its help page's number is its place, from 0.
 import os, sys
 
 HELP_ROWS = (0, 16, 24, 32, 48, 56, 64) # a help page's lines: three on the room, three on how to play
+HELP_IN_SLICE = 11                      # pages the kit's help slice holds. A room past these keeps its
+                                        # page in its own slice, as help_xx.inc, labelled Help + its code,
+                                        # and draws it with HelpHere (src/cart_fixed.inc): decision 25
 
 # (its name, four lines saying what the room is, for the landing page)
 ROOMS = [
@@ -24,6 +29,11 @@ ROOMS = [
     ("SQUEEZE THE PICTURE", ("A PICTURE AS RUNS: 12", "DARK, 3 LIGHT, 7 DARK.", "DRAW, AND WATCH IT", "SHRINK, OR GROW.")),
     ("TOWER OF DISCS", ("MOVE THE TOWER A DISC", "AT A TIME, NEVER BIG", "ON SMALL. ONE DISC MORE", "DOUBLES THE MOVES.")),
     ("FAIR SHUFFLE", ("SHUFFLE A DECK TEN", "THOUSAND TIMES. THE", "OBVIOUS WAY FAVOURS", "SOME ORDERS. COUNT THEM.")),
+    ("QUICK JOBS FIRST", ("THE SAME JOBS IN ANY", "ORDER END AT THE SAME", "MINUTE. WHICH ORDER", "WAITS LEAST?")),
+    ("THE DESK", ("A DESK HOLDS A FEW", "BOOKS. WHICH GOES BACK", "TO THE SHELF? THE ONE", "USED LONGEST AGO.")),
+    ("CHEAPEST ROADS", ("JOIN EVERY VILLAGE,", "LEAST ROAD: SHORTEST", "FIRST, SKIPPING ANY", "THAT MAKES A LOOP.")),
+    ("THE SIEVE", ("THE NUMBERS IN ROWS.", "CROSS OUT THE MULTIPLES", "OF EACH PRIME: WHAT IS", "LEFT IS PRIME.")),
+    ("EUCLID'S TILES", ("CUT THE BIGGEST SQUARE", "FROM A FLOOR, AGAIN: THE", "LAST IS THE BIGGEST TILE", "THAT FITS BOTH WAYS.")),
 ]
 
 # Each room: its place above, the name of its room number in src/main.asm,
@@ -49,6 +59,16 @@ BUILT = {
                     "UP, DOWN: DISCS.", "LEFT, RIGHT: HOW FAST.", "FIRE: START, OR PAUSE.")),
     9: ("ROOM_FS", ("SHUFFLE 3 CARDS 10,000", "TIMES. THE OBVIOUS WAY:", "SWAP EACH WITH ANY CARD.",
                     "LEFT, RIGHT: AN ORDER.", "RESET: COUNT AGAIN.", "FIRE: SHUFFLE, OR PAUSE.")),
+    10: ("ROOM_QJ", ("THE SAME JOBS THREE", "WAYS: AS THEY CAME,", "LONGEST, SHORTEST FIRST.",
+                     "UP, DOWN: HOW MANY JOBS.", "RESET: THE FIRST JOBS.", "FIRE: GO, OR PAUSE.")),
+    11: ("ROOM_DK", ("FULL DESK: SEND BACK THE", "OLDEST, THE LEAST RECENT", "OR THE LAST WANTED NEXT?",
+                     "UP, DOWN: DESK SIZE.", "RESET: THE FIRST BOOKS.", "FIRE: READ, OR PAUSE.")),
+    12: ("ROOM_RD", ("JOIN ALL THE VILLAGES BY", "THE SHORTEST ROAD LEFT,", "SKIPPING ANY LOOP.",
+                     "UP, DOWN: VILLAGES.", "RESET: THE FIRST ONES.", "FIRE: BUILD, OR PAUSE.")),
+    13: ("ROOM_SV", ("THE FIRST NOT CROSSED", "OUT IS PRIME: CROSS OUT", "ITS MULTIPLES. AGAIN.",
+                     "UP, DOWN: ROW LENGTH.", "RESET: START AGAIN.", "FIRE: SIEVE, OR PAUSE.")),
+    14: ("ROOM_EU", ("CUT THE BIGGEST SQUARE,", "AGAIN: THE LAST SQUARE", "IS THE TILE THAT FITS.",
+                     "STICK: THE FLOOR'S SIZE.", "RESET: 84 BY 36.", "FIRE: CUT, OR PAUSE.")),
 }
 
 
@@ -72,6 +92,11 @@ def room(i):
     return BUILT[i][0]
 
 
+def own_page(i):
+    """The code of a room whose page is in its own slice: ROOM_QJ gives QJ."""
+    return BUILT[i][0].split("_", 1)[1]
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -79,15 +104,26 @@ def main():
     assert sorted(BUILT) == list(range(n))
     for i in range(n):
         check(ROOMS[i][0], 20, "name")
+    k = min(n, HELP_IN_SLICE)
+
+    def write_page(f, label, i):
+        f.write(f"{label}\n        .byte " + ", ".join(str(r) for r in rows(i)) + "\n")
+        for line in page(i):
+            f.write(f'        .byte "{line}"\n')
+
     with open(os.path.join(out, "help.inc"), "w") as f:
-        f.write("; Written by tools/rooms.py. A help page for each room, in its order:\n")
-        f.write("; seven picture rows, then seven lines of 24 characters.\n")
-        f.write("HelpLo  .byte " + ", ".join(f"<Help{i}" for i in range(n)) + "\n")
-        f.write("HelpHi  .byte " + ", ".join(f">Help{i}" for i in range(n)) + "\n")
-        for i in range(n):
-            f.write(f"Help{i}\n        .byte " + ", ".join(str(r) for r in rows(i)) + "\n")
-            for line in page(i):
-                f.write(f'        .byte "{line}"\n')
+        f.write("; Written by tools/rooms.py. A help page for each of the first rooms, in\n")
+        f.write("; their order: seven picture rows, then seven lines of 24 characters.\n")
+        f.write("HelpLo  .byte " + ", ".join(f"<Help{i}" for i in range(k)) + "\n")
+        f.write("HelpHi  .byte " + ", ".join(f">Help{i}" for i in range(k)) + "\n")
+        for i in range(k):
+            write_page(f, f"Help{i}", i)
+    for i in range(k, n):
+        code = own_page(i)
+        with open(os.path.join(out, f"help_{code.lower()}.inc"), "w") as f:
+            f.write(f"; Written by tools/rooms.py. {ROOMS[i][0].title()}'s help page, kept in its own\n")
+            f.write("; slice and drawn with HelpHere: seven picture rows, then seven lines.\n")
+            write_page(f, f"Help{code.title()}", i)
 
 
 if __name__ == "__main__":

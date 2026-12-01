@@ -20,7 +20,9 @@ StInit  lda #0
         rts
 
         SUBROUTINE
-StWork  ldx STST
+StWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx STST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -274,6 +276,7 @@ StClock jsr StReady
 ; seen. Its bar drawn. The last: the run ends.
         SUBROUTINE
 StArrive
+        CLICK                   ; a flat comes
         ldx STARR
         lda STR,x
         sta STTMP+2             ; its rank
@@ -326,7 +329,8 @@ StArrive
         dex
         stx STTAKE
         jsr StMarkT
-.end    lda #ST_DONE
+.end    CHIME
+        lda #ST_DONE
         sta STST
         lda #ST_PAUSE
         sta STTCK

@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-algorithms.retroverse.studio/assets/art/hero.jpg">
 <meta property="og:url" content="https://hands-on-algorithms.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, moving a tower, shuffling a deck, and six more. The console does every sum.">
+<meta name="description" content="Everyday problems and the tricks that solve them, on an Atari 2600: sorting a shelf, finding a page, moving a tower, shuffling a deck, finding the primes, and ten more. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Crect x='4' y='20' width='5' height='8' fill='%238ad88a'/%3E%3Crect x='11' y='14' width='5' height='14' fill='%238ad88a'/%3E%3Crect x='18' y='8' width='5' height='20' fill='%238ad88a'/%3E%3Crect x='25' y='3' width='4' height='25' fill='%23f0a040'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, as Hands-on AI Lab's
@@ -177,14 +177,14 @@ footer p { max-width: 48rem; }
   <p>Hands-on Algorithms Lab is a set of rooms for the Atari 2600, each an everyday problem and the algorithm that solves it: putting a shelf in order, shuffling a deck fairly, finding a word in a dictionary, packing a bag, choosing a queue. Hands-on as a museum exhibit is: push the stick and watch what happens. Each room is cut down to one idea, shows it working, and has a moment where the obvious answer turns out wrong. Take the idea away and use it on a real problem.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>10 rooms</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>15 rooms</small></a>
     <a class="btn" href="downloads/hands-on-algorithms-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
 </section>
 
 <section id="play">
-  <p class="over">Ten rooms &middot; four regions &middot; one map</p>
+  <p class="over">Fifteen rooms &middot; four regions &middot; one map</p>
   <h2>Play it here</h2>
   <p>Switch on and the cartridge opens on its map. Walk to a region, press fire, and choose a room from its list. Each room opens on a help page with its own controls.</p>
   <div class="player">
@@ -212,6 +212,7 @@ footer p { max-width: 48rem; }
         <button class="btn" id="full" type="button" disabled>FULL SCREEN</button>
       </div>
       <p class="keys">On the map, the station lists every room A to Z, the signpost takes you to one you have not seen, and the aerial switches the picture between lines and flicker. A room you have been in fills its hut.</p>
+      <p class="keys">Turn the sound up a little: footsteps on the map, and in each room a click, a note, a buzz when the obvious answer loses, and a chime when it is time to look.</p>
       <p class="keys">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner. <a href="play/">The player on its own page.</a></p>
     </div>
   </div>
@@ -219,8 +220,8 @@ footer p { max-width: 48rem; }
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>All ten are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
-  <figure class="map"><img src="assets/map.png" width="640" height="424" alt="The map the cartridge opens on: houses for the town, stalls for the market, two peaks, a lake, a signpost, an aerial and a station, with a hut for each room"><figcaption>The cartridge opens on a map. The town holds sorting and finding, the market choosing well, the mountains getting there, and the lake chance and codes. A room's hut fills in once you have been in.</figcaption></figure>
+  <p>All fifteen are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <figure class="map"><img src="assets/map.png" width="640" height="424" alt="The map the cartridge opens on: houses for the town, stalls for the market, two peaks, a lake, a signpost, an aerial and a station, with a hut for each room"><figcaption>The cartridge opens on a map. The town holds sorting and finding, the market choosing well, the mountains getting there, and the lake chance and codes and numbers, three or four rooms each. A room's hut fills in once you have been in.</figcaption></figure>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -312,7 +313,63 @@ footer p { max-width: 48rem; }
       <div class="where">Lake &middot; Chance</div>
       <p><b>Three cards shuffled ten thousand times, two ways.</b> The obvious way, swapping each card with any card, has 27 equally likely runs for 6 orders, and 27 will not share out into 6: three orders come up a quarter more often than the others, every time. Fisher-Yates has 6 runs for 6 orders, and its bars sit level.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 11</span><span class="b-no">11</span>
+        <span class="b-title" style="font-size:9.4cqw">Quick Jobs First</span><span class="b-tag">Same end, less waiting</span><span class="b-rules"></span>
+        <img src="assets/jobs-done.png" alt="Three rows of the same five jobs in three orders, all ending at minute 17; shortest first waits 7.6 minutes on average"></span>
+      <div class="no">11 &middot; Playable</div>
+      <h3>Quick jobs first</h3>
+      <div class="where">Market &middot; Scheduling</div>
+      <p><b>The same jobs, done one at a time, three ways:</b> as they came, longest first, shortest first. All three finish at the same minute, since the work is the same. But shortest first's jobs are done sooner: with the first five jobs it waits 7.6 minutes on average, against 11.2 as they came. No order waits less.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 12</span><span class="b-no">12</span>
+        <span class="b-title">The Desk</span><span class="b-tag">The past, nearly the future</span><span class="b-rules"></span>
+        <img src="assets/desk-done.png" alt="Three desks of three books after 40 asks: oldest out 16 trips, least recent 11, the future 10"></span>
+      <div class="no">12 &middot; Playable</div>
+      <h3>The desk</h3>
+      <div class="where">Town &middot; Caching</div>
+      <p><b>A desk holds a few books; the rest are a trip to the shelf.</b> When the desk is full, which goes back? Send back the one used longest ago, and you make nearly as few trips as a desk that knows the future: 11 to its 10, with the first books. Make the desk too small for what you are reading, and the same rule is the worst of the three.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 13</span><span class="b-no">13</span>
+        <span class="b-title" style="font-size:10.7cqw">Cheapest Roads</span><span class="b-tag">Greedy, and never wrong</span><span class="b-rules"></span>
+        <img src="assets/roads-done.png" alt="Eight villages joined by seven roads, the loops skipped drawn dotted: length 139"></span>
+      <div class="no">13 &middot; Playable</div>
+      <h3>Cheapest roads</h3>
+      <div class="where">Mountains &middot; Minimum spanning tree</div>
+      <p><b>Join every village with as little road as possible:</b> build the shortest road left, unless its villages are joined already, when it would only make a loop. It always ends with one road fewer than villages, and it is the cheapest network there is, checked against every other. Greedy lost in the market; here it cannot.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 14</span><span class="b-no">14</span>
+        <span class="b-title">The Sieve</span><span class="b-tag">Primes in columns</span><span class="b-rules"></span>
+        <img src="assets/sieve-thirty.png" alt="The numbers to 780 in rows of 30, the 137 primes standing in eight columns"></span>
+      <div class="no">14 &middot; Playable</div>
+      <h3>The sieve</h3>
+      <div class="where">Lake &middot; Prime numbers</div>
+      <p><b>Eratosthenes's sieve, as the console's own picture:</b> the first number not crossed out is prime, so cross out its multiples, and again. It stops early: 780 numbers need only the primes to 23. Then look down the rows. In rows of 6, every prime after 3 stands in one of two columns.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Algorithms Lab &middot; Room 15</span><span class="b-no">15</span>
+        <span class="b-title" style="font-size:10.7cqw">Euclid's Tiles</span><span class="b-tag">Squares to a tile</span><span class="b-rules"></span>
+        <img src="assets/tiles-fibonacci.png" alt="A floor 89 by 55 cut into squares of 55, 34, 21, 13, 8, 5, 3, 2 and 1, curling like a shell: 9 steps"></span>
+      <div class="no">15 &middot; Playable</div>
+      <h3>Euclid's tiles</h3>
+      <div class="where">Lake &middot; Greatest common divisor</div>
+      <p><b>Set a floor with the stick and cut off the biggest square, again and again:</b> the last square is the biggest tile that fits both lengths. 84 by 36 takes two steps, to tiles of 12. The floor that takes the most steps of any on the screen is 89 by 55, two Fibonacci numbers, and its squares curl like a shell.</p>
+    </li>
   </ul>
+  <h2>Where the ideas came from</h2>
+  <p>Every idea in the cartridge is older than the console it runs on, and more than half are older than the computer. Taken in order, they run from Alexandria to a bug found in 2006.</p>
+  <ul class="facts">
+    <li><b>About 300 BC</b>Euclid writes down how to find the biggest tile that fits two lengths: the oldest algorithm still in use. <i>Euclid's tiles</i></li>
+    <li><b>1613</b>Johannes Kepler weighs eleven candidates for a second wife, one at a time, and marries the fifth. <i>When to stop</i></li>
+    <li><b>1926</b>Otakar Borůvka works out the least cable to bring electricity to the towns of south-west Moravia. <i>Cheapest roads</i></li>
+    <li><b>1956</b>Edsger Dijkstra finds the shortest way between two Dutch cities in twenty minutes, on a café terrace. <i>Shortest way home</i></li>
+    <li><b>1959</b>Tony Hoare, a student in Moscow, thinks of quicksort, and later wins sixpence betting it is faster. <i>Sorting race</i></li>
+    <li><b>2006</b>A bug is found in binary search in Java's own library, nine years after it was written. <i>Higher or lower</i></li>
+  </ul>
+  <p>The manual tells each room's story, with a table of years from Euclid to 2006: <a href="https://github.com/retroverse-studios/hands-on-algorithms-lab/blob/main/MANUAL.md">the manual, and the history of each idea</a>.</p>
   <p>Sibling cartridges: <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>, where the travelling salesman lives, and <a href="https://hands-on-security.retroverse.studio/">Hands-on Security Lab</a>.</p>
 </section>
 
@@ -322,6 +379,7 @@ footer p { max-width: 48rem; }
     <li><b>No processor in the cartridge</b>128K of program in 64 slices, switched by the 3E scheme. The console's 6507 does every sum: every comparison, every shuffle, every roll of the dice.</li>
     <li><b>Checked against a reference</b>Each room has a Python model of itself. The cartridge must match it exactly: every bar of every shelf, every count, every dot of the picture.</li>
     <li><b>Every frame counted</b>All 262 lines, frame after frame, in a cycle-exact emulator. Work is cut into pieces that fit the time between pictures.</li>
+    <li><b>Sound, one note at a time</b>The console has two sound channels. One plays the cartridge's clicks, notes, buzzes and chimes, each at a room's moment; Fair shuffle's riffle has the other.</li>
     <li><b>The painting</b>Made with a generative image model on the author's own machine, in the manner of a 1981 box, and grander than the cartridge on purpose. <a href="https://github.com/retroverse-studios/hands-on-algorithms-lab/blob/main/art/README.md">How.</a></li>
   </ul>
   <div class="buttons">

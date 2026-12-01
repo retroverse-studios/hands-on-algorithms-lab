@@ -19,7 +19,9 @@ BsInit  lda #0
         rts
 
         SUBROUTINE
-BsWork  ldx BST
+BsWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx BST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -350,6 +352,7 @@ BsGuess lda BCNT
         bne .ne
         lda #BS_FOUND           ; found
         sta BST
+        CHIME
         ldx #2
 .f      lda BG,x
         sta BLO,x

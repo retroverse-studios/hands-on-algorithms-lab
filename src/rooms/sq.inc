@@ -22,7 +22,9 @@ RlInit  lda #0
         rts
 
         SUBROUTINE
-RlWork  ldx RLST
+RlWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx RLST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -228,7 +230,8 @@ RlInput lda RLCLR
         inx
         ldy RLY
         jsr Unplot
-.dirty  lda #1
+.dirty  CLICK                   ; the pen on the picture
+        lda #1
         sta RLDIRTY
 .o      rts
 

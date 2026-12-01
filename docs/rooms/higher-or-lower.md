@@ -93,6 +93,6 @@ Measured with `make run` over a game of 21 guesses, 2026-11-30. Every frame 262 
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a chime when the page is found. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The log shows six guesses; a long game scrolls the first ones away.
 - The book is pages, not words: the help page says a word is on one of them.

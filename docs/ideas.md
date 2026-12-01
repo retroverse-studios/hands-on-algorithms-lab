@@ -29,13 +29,10 @@ Every room is an everyday problem and the algorithm that solves it. The house ru
 
 ## More, later
 
-Not on the menu, kept for when a room is cut or the menu grows:
+Four of these became rooms on 2026-12-01 (decision 25): **The desk** (caching, `rooms/the-desk.md`), **Quick jobs first** (scheduling, `rooms/quick-jobs-first.md`), **The sieve** (`rooms/the-sieve.md`), and, not on this list before, **Cheapest roads** (a minimum spanning tree, `rooms/cheapest-roads.md`). Left:
 
-- **The desk** (caching): which books to keep on the desk and which to send back to the shelf. Least recently used, and why it is nearly as good as knowing the future.
-- **Do the quick jobs first** (scheduling): shortest job first makes the average wait smallest.
-- **Throwing darts** (Monte Carlo): pi from random dots in a square.
-- **The sieve** (Eratosthenes): the primes falling out of a grid.
-- **Greatest common divisor** (Euclid): two lengths of tile, and the biggest square that tiles both.
+- **Throwing darts** (Monte Carlo): pi from random dots in a square. Hands-on AI Lab's, as Darts for pi (decision 10).
+- **Greatest common divisor** (Euclid): built on 2026-12-01 as **Euclid's tiles** (decision 26, `rooms/euclids-tiles.md`).
 
 ## Overlap with Hands-on AI Lab
 

@@ -81,6 +81,6 @@ The controls (`RlInput`, 6.3 ticks at most) run first in the frame without askin
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click while the pen is on the picture. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The squeezed picture is counted, not kept: the room does not decode it back, so it does not show that nothing is lost.
 - Drawing is one brush, 2 dots wide.

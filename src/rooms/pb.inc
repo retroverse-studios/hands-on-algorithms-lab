@@ -23,7 +23,9 @@ PbInit  lda #0
         rts
 
         SUBROUTINE
-PbWork  ldx PBST
+PbWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx PBST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -281,7 +283,12 @@ PbGreedy
         cmp PbLimits,y
         beq .take
         bcs .next
-.take   lda PBGW                ; drawn from the kilos so far
+.take   txa                     ; a click as greedy takes it
+        pha
+        CLICK
+        pla
+        tax
+        lda PBGW                ; drawn from the kilos so far
         ldy PbBagTop
         jsr PbSeg
         jsr PbThing
@@ -428,6 +435,12 @@ PbDone  lda #PB_DONE
         lda PBTXT
         ora #$38                ; best, the tally, the status
         sta PBTXT
+        lda PBGV                ; greedy lost: a buzz. Greedy as good: a chime
+        cmp PBBV
+        bcs .same
+        BUZZ
+        rts
+.same   CHIME
         rts
 
 ; PbBestSeg: thing PBBDR, if the best bag has it, drawn in it.

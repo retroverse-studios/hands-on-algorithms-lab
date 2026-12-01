@@ -84,6 +84,6 @@ Measured with `make run`, 3,600 frames: one run, then fire held for 2,000 frames
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click as each flat comes, and a chime at the end of a run. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The player does not choose flat by flat; the rule does. A room where the player says yes or no would show how hard it is to beat 37%.
 - Runs are counted up to 255.

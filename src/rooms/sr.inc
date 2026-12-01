@@ -19,7 +19,9 @@ SrInit  lda #0
         rts
 
         SUBROUTINE
-SrWork  ldx SST
+SrWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx SST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -545,6 +547,13 @@ SrFinish
         ldy SFIN0
         iny
         sty SPL,x
+        tya                     ; a note for each finish: higher for first
+        asl
+        asl
+        adc #6
+        ldx #4
+        ldy #10
+        jsr SndPlay
         lda SPL
         beq .out
         lda SPL+1

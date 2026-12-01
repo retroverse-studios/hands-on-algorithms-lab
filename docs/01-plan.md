@@ -31,6 +31,8 @@ From AI Toys and Security Toys, and held by every room in the other two labs:
 4. **The map**, in place of the menu. Done 2026-12-01: `rooms/the-map.md`.
 5. A landing page and a browser player, as the other labs have. The player is in `play/`, from the kit's `templates/play/`, and runs (2026-11-30). The landing page is live at hands-on-algorithms.retroverse.studio, with the player in the page (2026-12-01).
 6. **The manual**, `MANUAL.md`, with the history of each idea. Done 2026-12-01.
+7. **Four more rooms**, one a region (decision 25): Quick jobs first, The desk, Cheapest roads, The sieve. Done 2026-12-01.
+8. **Euclid's tiles**, then sound (decision 26). Euclid's tiles done 2026-12-01.
 
 ## How a room is built
 

@@ -21,7 +21,9 @@ CrInit  lda #0
         rts
 
         SUBROUTINE
-CrWork  ldx CRST
+CrWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx CRST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -218,7 +220,8 @@ CrClock lda CRCLR
 ; ================================================================ the coats
 ; CrHang: the next coat. Its peg free: drawn. Taken: a clash.
         SUBROUTINE
-CrHang  lda CRNEXT
+CrHang  CLICK                   ; a coat hung
+        lda CRNEXT
         sta CRLAST
         clc
         adc CRSTEP
@@ -237,7 +240,8 @@ CrHang  lda CRNEXT
         sta CRTXT
         jsr CrPlace
         jmp CrCoat
-.clash  lda #CR_CLASH
+.clash  BUZZ                    ; two want one peg
+        lda #CR_CLASH
         sta CRST
         lda #CR_WAIT
         sta CRTCK

@@ -156,6 +156,21 @@ The landing page follows Hands-on AI Lab's: a painting in the manner of a 1981 b
 
 `rooms/the-map.md`.
 
+## 25. Four more rooms, one for each region, and then enough
+
+**Status:** Accepted, 2026-12-01. Asked "Other rooms or do we have enough", Claude suggested three or four more, to fill the two regions that hold two rooms each, and then to stop: The desk (caching) for the town, Quick jobs first (scheduling) for the market, Cheapest roads (a minimum spanning tree) for the mountains, and the sieve or Euclid's tiles for the lake. Michael: "Commit and push, then add the last few rooms".
+
+- **The four:** Quick jobs first in the market, The desk in the town, Cheapest roads in the mountains, and The sieve in the lake. The sieve over Euclid's tiles, chosen by Claude, as it has more to see: primes are the start of codes, so it belongs in Chance and codes. Each region then holds three or four rooms, fourteen in all.
+- **Help pages past the eleventh** are kept in their room's own slice and drawn by `HelpHere` in `src/cart_fixed.inc`, as Hands-on AI Lab's later rooms keep theirs; the kit's help slice holds eleven. No change to the kit.
+- The ideas left after these are in `ideas.md`; Darts for pi stays with Hands-on AI Lab (decision 10).
+
+## 26. Euclid's tiles, then sound
+
+**Status:** Accepted, 2026-12-01. Told that Euclid's tiles was the one idea left, sound still to add, Michael: "Let add Euclid's tile, then sound".
+
+- **Euclid's tiles** is the fifteenth room, in the lake beside The sieve, as both are about how numbers are made: placed there by Claude, Michael to move it if he likes. The player sets a floor with the stick; fire cuts the biggest square, again, and the last square is the biggest tile that fits both lengths.
+- **Then sound**, to every room and the map, designed by Claude: one sound at a time on channel 1, a click when something happens, a note for a step forward, a buzz when the obvious loses or two things clash, a chime when the room's moment has come. Its frames are counted in the kit's spare multiply byte (`pDH+1`, free with `KIT_NO_MULTIPLY`), ticked from every room's work and from a wrapper round the kit's map, so the kit is not changed. Fair shuffle keeps its riffle on channel 0. Each room's sounds are in its spec; `src/cart_sound.inc` has them all.
+
 ## 10. Darts for pi, Peg board and Random walkers: which cartridge
 
 **Status:** Open, 2026-11-30. They are in Hands-on AI Lab's plan, unbuilt, and closer to this cartridge's subject. `ideas.md`, "Overlap with Hands-on AI Lab".

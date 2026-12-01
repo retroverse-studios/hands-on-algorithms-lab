@@ -8,10 +8,13 @@ kit/tools/map_model.py. This file is what is Hands-on Algorithms Lab's own:
 the picture, the regions and their rooms, and the places. A walker moves
 over the land; fire on a region lists its rooms.
 
-    Town        Sorting and finding: Sorting race, Higher or lower, Cloakroom
-    Market      Choosing well: Pack the bag, When to stop, One queue or many
-    Mountains   Getting there: Shortest way home, Tower of discs
-    Lake        Chance and codes: Fair shuffle, Squeeze the picture
+    Town        Sorting and finding: Sorting race, Higher or lower, Cloakroom,
+                The desk
+    Market      Choosing well: Pack the bag, When to stop, One queue or many,
+                Quick jobs first
+    Mountains   Getting there: Shortest way home, Tower of discs, Cheapest roads
+    Lake        Chance and codes: Fair shuffle, Squeeze the picture, The sieve,
+                Euclid's tiles
 
 The station lists every room A to Z, the signpost goes somewhere not yet
 seen, and the aerial switches the picture between lines and flicker.
@@ -29,10 +32,10 @@ NAMES = {i + 1: name for i, (name, _) in enumerate(rooms.ROOMS)}
 R = {name: n for n, name in NAMES.items()}
 
 REGIONS = [
-    ("SORTING AND FINDING", [R["SORTING RACE"], R["HIGHER OR LOWER"], R["CLOAKROOM"]]),
-    ("CHOOSING WELL", [R["PACK THE BAG"], R["WHEN TO STOP"], R["ONE QUEUE OR MANY"]]),
-    ("GETTING THERE", [R["SHORTEST WAY HOME"], R["TOWER OF DISCS"]]),
-    ("CHANCE AND CODES", [R["FAIR SHUFFLE"], R["SQUEEZE THE PICTURE"]]),
+    ("SORTING AND FINDING", [R["SORTING RACE"], R["HIGHER OR LOWER"], R["CLOAKROOM"], R["THE DESK"]]),
+    ("CHOOSING WELL", [R["PACK THE BAG"], R["WHEN TO STOP"], R["ONE QUEUE OR MANY"], R["QUICK JOBS FIRST"]]),
+    ("GETTING THERE", [R["SHORTEST WAY HOME"], R["TOWER OF DISCS"], R["CHEAPEST ROADS"]]),
+    ("CHANCE AND CODES", [R["FAIR SHUFFLE"], R["SQUEEZE THE PICTURE"], R["THE SIEVE"], R["EUCLID'S TILES"]]),
 ]
 TOWN, MARKET, MOUNTAINS, LAKE = range(4)
 
@@ -109,16 +112,21 @@ def build():
     for x, y in ((46, 40), (56, 38), (60, 48), (48, 49)):
         pic.update({(x, y + 1), (x + 1, y), (x + 2, y + 1), (x + 3, y)})
     # The huts.
-    hut(R["SORTING RACE"], 6, 20)
-    hut(R["HIGHER OR LOWER"], 18, 20)
-    hut(R["CLOAKROOM"], 30, 20)
-    hut(R["PACK THE BAG"], 7, 36)
-    hut(R["WHEN TO STOP"], 19, 36)
-    hut(R["ONE QUEUE OR MANY"], 31, 36)
+    hut(R["SORTING RACE"], 5, 20)
+    hut(R["HIGHER OR LOWER"], 14, 20)
+    hut(R["CLOAKROOM"], 23, 20)
+    hut(R["THE DESK"], 32, 20)
+    hut(R["PACK THE BAG"], 5, 36)
+    hut(R["WHEN TO STOP"], 14, 36)
+    hut(R["ONE QUEUE OR MANY"], 23, 36)
+    hut(R["QUICK JOBS FIRST"], 32, 36)
     hut(R["SHORTEST WAY HOME"], 66, 19)
     hut(R["TOWER OF DISCS"], 85, 20)
+    hut(R["CHEAPEST ROADS"], 76, 8)
     hut(R["FAIR SHUFFLE"], 51, 44)
     hut(R["SQUEEZE THE PICTURE"], 61, 42)
+    hut(R["THE SIEVE"], 44, 44)
+    hut(R["EUCLID'S TILES"], 56, 49)
     # The labels.
     mm.text(pic, "TOWN", 11, 26)
     mm.text(pic, "MOUNTAINS", 57, 26)

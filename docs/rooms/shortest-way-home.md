@@ -86,6 +86,6 @@ A new town (`SwTown`, 32.4 ticks) is made at once on fire or RESET, first in the
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click as each place is settled, and a chime when the place asked for is. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - Road lengths are not written on the map: the picture is to scale instead.
 - The places are dots where roads meet until reached; the marks are small.

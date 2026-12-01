@@ -27,7 +27,9 @@ SwInit  lda #0
         rts
 
         SUBROUTINE
-SwWork  ldx WHST
+SwWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx WHST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -284,6 +286,7 @@ SwCursor
 ; settled; then each of its roads looked along, left, right, up, down.
         SUBROUTINE
 SwSettle
+        CLICK                   ; a place settled
         lda #SW_PERIOD
         sta WHTCK
         lda #$FF
@@ -379,6 +382,7 @@ SwSettle
         lda WHCUR
         cmp WHDEST
         bne .out
+        CHIME
         lda #SW_DONE            ; the place asked for: done, and the way drawn
         sta WHST
         lda #$FF

@@ -29,7 +29,9 @@ QuInit  lda #0
         rts
 
         SUBROUTINE
-QuWork  ldx QUST
+QuWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx QUST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -348,6 +350,7 @@ QuMinute
         lda QUTIME+1
         cmp #>QU_DAY
         bne .o
+        CHIME
         lda #QU_DONE            ; closing time
         sta QUST
         lda #$FF

@@ -18,14 +18,14 @@
 - **The status line** says where the walker is: the region's theme, `STATION: EVERY ROOM`, `SIGNPOST: SOMEWHERE NEW`, `AERIAL: THE PICTURE`, or elsewhere `HANDS-ON ALGORITHMS LAB`.
 - **The knob line** says what fire does there: `FIRE: GO IN  SEEN 0 OF 3`, `FIRE: THE LIST, A TO Z`, `FIRE: A ROOM NOT SEEN`, `LINES. FIRE: FLICKER`. Elsewhere, `SEEN  4 OF 10 ROOMS`.
 
-The regions, as Michael agreed them:
+The regions, as Michael agreed them (decision 24), with the five rooms of decisions 25 and 26:
 
 | On the map | Theme, on the status line and the list | Rooms |
 |---|---|---|
-| Town | `SORTING AND FINDING` | Sorting race, Higher or lower, Cloakroom |
-| Market | `CHOOSING WELL` | Pack the bag, When to stop, One queue or many |
-| Mountains | `GETTING THERE` | Shortest way home, Tower of discs |
-| Lake | `CHANCE AND CODES` | Fair shuffle, Squeeze the picture |
+| Town | `SORTING AND FINDING` | Sorting race, Higher or lower, Cloakroom, The desk |
+| Market | `CHOOSING WELL` | Pack the bag, When to stop, One queue or many, Quick jobs first |
+| Mountains | `GETTING THERE` | Shortest way home, Tower of discs, Cheapest roads |
+| Lake | `CHANCE AND CODES` | Fair shuffle, Squeeze the picture, The sieve, Euclid's tiles |
 
 ![Standing in the town](../../assets/map-town.png) ![The town's list](../../assets/map-list.png)
 
@@ -59,7 +59,7 @@ The rooms visited and where the walker is, until the console is switched off or 
 
 - The map is drawn in 18 frames after power on.
 - Units, measured with `make run`: a row of the picture 14.0 ticks, a hut 2.8, the walker 24.0, moving it 18.7, a step of a text line 26.4 at most (building a room's line, its name read from the picture's slice, 20.1). Each asks for the kit's ask: 16, 5, 38, 21 and 35.
-- Slice 0 holds the map's code and tables, 159 bytes free. Slice 1 holds its picture, the rooms' names and the table of rooms, 1,003 free. The fixed slice gave the kit 69 bytes for the map and has 121 left.
+- Slice 0 holds the map's code and tables, 129 bytes free with fifteen rooms. Slice 1 holds its picture, the rooms' names and the table of rooms, 868 free. The fixed slice gave the kit 69 bytes for the map and has 82 left.
 - The map's variables are 70 bytes, the fewest of any room's.
 
 ## Must reproduce
@@ -68,7 +68,10 @@ The rooms visited and where the walker is, until the console is switched off or 
 
 Every room's own test now goes in the way a teacher would: fire at the station, down the list to the room, fire (`enter` in `sims/map_spec.py`).
 
+## Sound
+
+Round the kit's map, in `src/map_sound.inc` (decision 26): a footstep as the walker moves, a note as a list opens, and a lower one back to the map. The kit's map makes none; the cartridge's table of rooms calls `CartMapWork`, which listens to the map's `MAPX` and `MAPY` for a step and then calls the kit's `MapWork`, and `CartMapInit`, which plays the notes: the kit opens a list, and comes back from one, by starting the map again on that screen. So the lower note also sounds at power on, and coming back from a room. `tests/test_sound.py` hears all three.
+
 ## Not yet
 
-- **Sound**: a footstep, and a chime at a hut.
 - **The picture is a first try.** The houses touch the signpost, and the lower left corner is empty. Michael to look.

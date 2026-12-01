@@ -19,7 +19,9 @@ FsInit  lda #0
         rts
 
         SUBROUTINE
-FsWork  ldx FST
+FsWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx FST
         bne .room
         cmp #0                  ; the help page
         bne .help

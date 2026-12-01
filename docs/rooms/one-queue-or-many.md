@@ -93,6 +93,6 @@ Not flat out, the minute comes in the frame's first work spell with the controls
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a chime at closing time. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - Shoppers in shop B never change lines, and no one leaves a line. A shopper who finds every line of shop B full would not join shop B; the model shows this never happens.
 - The wait counts only time in a line. A shopper's own time at the till is the same in both shops.

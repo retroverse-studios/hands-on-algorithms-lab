@@ -91,6 +91,6 @@ Measured with `make run`, 4,000 frames: runs at every number of pegs, one at a t
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click as each coat is hung, and a buzz when two want one peg. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The player does not type names; the console picks them. A run could in principle reach coat 256, the count's limit; the model's longest in 8,000 runs is 70.
 - The average is of the room's own 256 names, which share pegs a little more often than names at random would at 100 and 200 pegs, and a little less at 365.

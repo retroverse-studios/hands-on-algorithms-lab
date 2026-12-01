@@ -19,7 +19,9 @@ TwInit  lda #0
         rts
 
         SUBROUTINE
-TwWork  ldx TST
+TwWork
+        SND_TICK                ; the sound's frames (decision 26)
+        ldx TST
         bne .room
         cmp #0                  ; the help page
         bne .help
@@ -231,7 +233,8 @@ TwClock lda TST
 ; spare peg, on top so it is done first; then 1 from f to t; then n - 1 from
 ; the spare to t.
         SUBROUTINE
-TwMove  ldx TSP
+TwMove  CLICK                   ; a disc moved
+        ldx TSP
 .pop    dex
         lda TSTK,x
         sta TTMP                ; the job
@@ -313,6 +316,7 @@ TwMove  ldx TSP
         sta TTXT
 .last   lda TSP
         bne .out
+        CHIME
         lda #TW_DONE            ; no jobs left: done
         sta TST
         lda TTXT

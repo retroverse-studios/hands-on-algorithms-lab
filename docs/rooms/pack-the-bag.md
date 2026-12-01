@@ -86,6 +86,6 @@ Measured with `make run`, 4,000 frames: the first things at every bag, new thing
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click as greedy takes each thing; once every bag is tried, a buzz if greedy lost, a chime if it was as good. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The player cannot choose the things or pack the bag by hand.
 - When greedy ties the best, the best bag shown is the first found, which may differ from greedy's.

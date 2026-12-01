@@ -89,6 +89,6 @@ Measured with `make run`, a tower of 15 flat out for 2,100 frames and one of 7 t
 
 ## Not done
 
-- No sound.
+- Sound is one sound at a time, on channel 1 (decision 26, `src/cart_sound.inc`): a click for each disc moved, and a chime when the tower is across. Not in the model; `tests/test_sound.py` checks it is heard, and stops.
 - The player cannot move discs by hand; the console does all of it. The list of jobs is not shown.
 - The status line at the end says 2^N − 1, not the number of discs.

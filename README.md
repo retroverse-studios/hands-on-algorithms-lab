@@ -8,7 +8,7 @@ It is the third lab cartridge, beside [Hands-on AI Lab](https://hands-on-ai.retr
 
 **The manual: [MANUAL.md](MANUAL.md).** How to play, the map, something to try in each room, and where each idea came from, from Kepler choosing a wife in 1613 to a bug in binary search found in 2006.
 
-**Status, 2026-12-01:** ten rooms, all built, on a map of four regions.
+**Status, 2026-12-01:** fifteen rooms, all built, on a map of four regions (decisions 25 and 26 added the last five), with sound: a footstep on the map, and in each room a click, a note, a buzz or a chime at its moments.
 
 The cartridge opens on a map: a town, a market, mountains and a lake, each holding the rooms of one theme. Walk to a region and press fire for its rooms. Huts fill in for the rooms you have visited. The station lists every room A to Z, the signpost takes you to a room you have not seen, and the aerial chooses how the picture is drawn: lines, at power on, draw every dot on every frame and look right on any screen; flicker gives solid letters, but needs a screen at 60 Hz, or an emulator's phosphor.
 
@@ -23,8 +23,13 @@ The cartridge opens on a map: a town, a market, mountains and a lake, each holdi
 - **Squeeze the picture**: run-length encoding, on the console's own picture. Draw with the cursor, or press RESET for a ready-made picture, and see the size of the picture kept as runs. The house squeezes to 22% of the raw 576 bytes; noise comes out at about 400%, bigger than the raw. It passes its test, and has been seen in one emulator.
 - **One queue or many**: queueing. The same shoppers come to two shops of four tills, one with a single line and one with a line at each till. The single line waits less every day; at 95% busy the waits are about three times those at 80%. It passes its test, and has been seen in one emulator.
 - **Shortest way home**: Dijkstra's algorithm. A town of 24 places and roads drawn to scale; the spread from home settles the nearest place first, and the first time it settles a place, that way is the shortest. To the far corner it settles all 24 first. It passes its test, and has been seen in one emulator.
+- **Quick jobs first**: scheduling. The same jobs three ways, as they came, longest first and shortest first; all end at the same minute, and shortest first waits least: 7.6 minutes on average with the first five jobs, against 11.2 as they came. It passes its test, and has been seen in one emulator.
+- **The desk**: caching. Three desks of the same few books send back the oldest, the least recently used, or the one the future wants last. Least recent comes within a trip of the future once the desk holds the reader's topic, and is the worst of the three when it cannot. It passes its test, and has been seen in one emulator.
+- **Cheapest roads**: a minimum spanning tree, by Kruskal's rule. The shortest road left is built unless it makes a loop; it ends with one road fewer than villages, and is the least road of any network. It passes its test, and has been seen in one emulator.
+- **The sieve**: Eratosthenes's, with the console's picture as the sieve. 780 numbers need only the primes to 23; in rows of 6 the primes after 3 stand in two columns. It passes its test, and has been seen in one emulator.
+- **Euclid's tiles**: the greatest common divisor. The player sets a floor with the stick, and fire cuts the biggest square, again; the last is the biggest tile that fits both lengths. 89 by 55, two Fibonacci numbers, takes the most steps of any floor on the screen, 9. It passes its test, and has been seen in one emulator.
 
-`docs/ideas.md` has more rooms for later.
+`docs/ideas.md` has the ideas left.
 
 ## Build and check
 

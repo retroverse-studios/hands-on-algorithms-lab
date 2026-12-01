@@ -221,3 +221,48 @@ PicGet  lda ColWLo,x
         sta $3F
         txa
         rts
+
+; HelpHere: as the kit's HelpStep, for a help page in the room's own slice
+; (rooms past the help slice's eleven: decision 25). Half line A (0-13) of
+; the page at X (low byte) and Y (high byte), which tools/rooms.py writes as
+; help_xx.inc. The room counts the half lines and stops at 14.
+        SUBROUTINE
+HelpHere
+        stx tptr
+        sty tptr+1
+        lsr                     ; the line. Carry: the right half
+        tay
+        lda #0
+        bcc .l
+        lda #12
+.l      sta tcol
+        lda (tptr),y            ; the line's row
+        sta trow
+        lda tcol
+        clc
+        adc HelpOff,y           ; where the line's characters are in the page
+        adc tptr
+        sta tptr
+        bcc .n
+        inc tptr+1
+.n      lda #12
+        sta tlen
+        jmp DrawStr
+
+; SndPlay: start a sound on channel 1: AUDF1 = A, AUDC1 = X, Y frames long
+; (src/cart_sound.inc). SndTick: once a frame, those frames counted; at
+; the last, quiet.
+        SUBROUTINE
+SndPlay sta AUDF1
+        stx AUDC1
+        sty SNDT
+        lda #SND_VOL
+        sta AUDV1
+        rts
+SndTick lda SNDT
+        beq .o
+        dec SNDT
+        bne .o
+        lda #0
+        sta AUDV1
+.o      rts
