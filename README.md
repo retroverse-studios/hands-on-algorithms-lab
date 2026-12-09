@@ -60,4 +60,4 @@ To play in a browser: `make release`, then `python3 -m http.server` in this fold
 
 ## Credits
 
-Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them. Code under the MIT licence; documents under CC BY-NC-SA 4.0.
+Michael Borck sets the direction and decides. The code and documents were written with generative AI, and are checked by the tests beside them. Code under the MIT licence; documents under CC BY-NC-SA 4.0.
