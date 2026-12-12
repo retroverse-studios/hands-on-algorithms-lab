@@ -8,7 +8,7 @@ Some people in the Atari 2600 scene would rather not play or support cartridges 
 - Wrote the tools that check it: a Python model of each room in [`sims/`](sims/) and the tests in [`tests/`](tests/).
 - Wrote the documents: the README, the manual ([`MANUAL.md`](MANUAL.md)), the plan, room specifications, decisions and sources in [`docs/`](docs/), and the landing page.
 - Made the painting on the landing page, with a generative image model run on my own machine. [`art/README.md`](art/README.md) has the prompt and seed.
-- Looked at screenshots of the rooms from an emulator. Where the README says a room "has been seen" in an emulator, [`docs/sources.md`](docs/sources.md) records who looked, and for the rooms listed there it was a model.
+- Looked at screenshots of the rooms from an emulator, in addition to my own play. Where the README says a room "has been seen" in an emulator, that is a model looking at a screenshot.
 
 The lab kit in [`kit/`](kit/) is a copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit), which I also made with generative AI models.
 
@@ -16,7 +16,7 @@ The lab kit in [`kit/`](kit/) is a copy of [atari-lab-kit](https://github.com/re
 
 I set the direction and decide what goes in. The idea is mine, and [`docs/00-original-concept.md`](docs/00-original-concept.md) has it in my words. [`docs/decisions.md`](docs/decisions.md) records what I settled.
 
-This page makes no claim that I have read or reviewed the code. I am a long-time watcher of the 2600 scene, not a 2600 expert.
+I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the 2600 scene, not a 2600 expert.
 
 ## What AI did not make
 
@@ -25,13 +25,12 @@ This page makes no claim that I have read or reviewed the code. I am a long-time
 
 ## How the work is checked
 
+- I have played Hands-on Algorithms Lab in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, at each stage as it was built. I also have an UnoCart and a Wi-Fi cartridge, and will test on those next.
 - `make test` runs each room's Python model, then drives the cartridge with the joystick in the kit's cycle-exact model of the 6507 and compares the two exactly: the room's state after each frame and every dot of its picture.
-- The same tests cover the map and every help page, and `tests/test_sound.py` reads the sound registers after every frame.
-- That checks what is sent to the sound chip. `docs/sources.md` records that no person has heard the sounds yet.
-- The README says the rooms have been seen in emulators, and not on a console.
+- The same tests cover the map and every help page, and `tests/test_sound.py` reads the sound registers after every frame. That checks what is sent to the sound chip.
 - `kit/tools/check_page.py` checks in headless Chrome that the browser player runs the ROM.
 - The models that wrote the code also wrote these checks.
-- [`docs/sources.md`](docs/sources.md) says where each number and date came from. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hands-on-algorithms-lab/issues).
+- [`docs/sources.md`](docs/sources.md) says where each number and date came from. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hands-on-algorithms-lab/issues) or send a pull request.
 
 ## The project history
 
