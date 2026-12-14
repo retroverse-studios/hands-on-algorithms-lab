@@ -2,6 +2,22 @@
 
 Fifteen everyday problems and the algorithms that solve them, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
 
+## What an algorithm is
+
+An algorithm is a way of doing something, written down so exactly that it can be followed without thought. A recipe is nearly one. Long division is one. So is the way you look up a word in a dictionary: open in the middle, see which half the word is in, and do the same again to that half.
+
+Three things make an algorithm more than a habit. It always finishes. It always gives the right answer, whatever it is handed. And it can be followed by someone, or something, with no idea what it is for. That last is why computers run on them: a computer has no ideas at all, only steps.
+
+Four ideas run through the rooms.
+
+**The obvious way is often not the best, and sometimes not even right.** Every room has a moment where the answer most people reach for loses: the champion sort comes last, the fair-looking shuffle is not fair, the shorter queue is slower.
+
+**What matters is how the work grows.** Sorting fifteen bars any way is quick. The question is what happens with fifteen thousand. One way takes a thousand times longer and another a million times, and no faster computer makes up the difference. The rooms count their steps on the screen so that you can see it.
+
+**Good enough, now, often beats perfect, never.** Some problems have no quick exact answer that anybody knows. Then the algorithm is a rule of thumb with a promise attached: within so much of the best, in a time you can wait for.
+
+**They are older than computers, and they are about ordinary life.** Euclid's is 2,300 years old, and the puzzle behind When to stop is as old as Kepler looking for a wife. The same few ideas decide how a queue is run, a bag is packed and a road is planned, which is why this cartridge is set in a town, a market, the mountains and a lake.
+
 ## Where it came from
 
 It began with a question while Hands-on AI Lab was being built: where do sorting algorithms belong? Not in the AI lab, and not in its sibling, Hands-on Security Lab. The answer was a third cartridge, and a better pitch than a course in computer science: algorithms for everyday life. Putting a shelf in order. Finding a word in a dictionary. Packing a bag. Choosing a queue. Each room is one of those problems, the trick people found for it, and a moment where the obvious answer turns out wrong.
@@ -160,6 +176,12 @@ Each room below has the one thing it shows, something to try first, and where it
 **Euclid's tiles.** A floor, set with the stick: right and left make it wider or narrower, down and up taller or shorter. Fire cuts off the biggest square that fits, and again from what is left, until what is left is itself a square. That last square is the biggest square tile that fits both lengths exactly. *Try:* RESET's floor, 84 by 36, takes two steps: 2 squares of 36, then 3 of 12, and dots mark the corners of 12 by 12 tiles over the whole floor. Then set 89 by 55, as the knob line suggests. It takes 9 steps, more than any other floor on the screen, one square at a time, and they curl like a shell down to two of 1 by 1.
 
 *Its story.* Euclid wrote it down in his *Elements* in Alexandria around 300 BC, twice: in Book VII for whole numbers, and in Book X for lengths, as here, by taking the smaller from the larger again and again. It is probably older; Knuth notes that many scholars think it was Eudoxus's, a generation before. Knuth also calls it the granddaddy of all algorithms, the oldest that has lasted to the present day. In 1844 Gabriel Lamé proved how long it can take: never more steps than five for each digit of the smaller number, and the slowest pairs are neighbouring Fibonacci numbers, 89 and 55. Others had found the bound a few years before him, but his proof is counted as one of the first analyses of how long an algorithm takes. It is still at work: making an RSA key, the code of The sieve's story, uses a version of it to find one half of the key from the other.
+
+## The same ideas in other cartridges
+
+- [Hands-on AI Lab](https://hands-on-ai.retroverse.studio/) has the travelling salesman, in its room Every town, and Mandelbrot, where a smarter search beats a faster machine.
+- [Hands-on Security Lab](https://hands-on-security.retroverse.studio/) uses Cloakroom's idea, the hash, to keep passwords, in its room Crack Time. Its Cipher Bureau breaks a code for the reason Squeeze the picture works: real messages are not random.
+- [Hands-on CA Lab](https://hands-on-ca.retroverse.studio/) is about rules too, but of another kind: every cell follows the same small rule at once, and nobody knows what will come of it until it is run. Its Rule 30 is the far end of this cartridge's Fair shuffle: a fixed rule that looks like chance.
 
 ## For teachers
 

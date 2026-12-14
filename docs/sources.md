@@ -97,3 +97,7 @@ Each date, name and story in `MANUAL.md`, "A walk through the history" and "Its 
 | Knuth: "the granddaddy of all algorithms, because it is the oldest nontrivial algorithm that has survived to the present day" | *TAOCP* vol. 2, 4.5.2, a later edition than the first, through a quotation; not seen in the book |
 | Lamé, *Comptes rendus* 19, 1844: fewer steps than five times the digits of the smaller number, the worst neighbouring Fibonacci numbers; Léger knew it in 1837 and Finck proved it in 1841 | MacTutor, "Lamé"; Shallit, *Historia Mathematica* 21, 1994, through his talk at cs.uwaterloo.ca |
 | RSA's key made with a version of Euclid's algorithm | Rivest, Shamir and Adleman, 1978, at people.csail.mit.edu/rivest/Rsapaper.pdf |
+
+## 5. The manual's opening
+
+"What an algorithm is" and "The same ideas in other cartridges", added 2026-12-14, are argument, not history, and were not looked up. Their two dated remarks, Euclid and Kepler, are in section 4. The other labs' room names were read from those labs' manuals.
